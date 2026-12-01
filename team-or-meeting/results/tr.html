@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takım Anketi Sonuçları — Mozaik Academy</title>
+<meta name="description" content="34 yanıtın söylediği: Mozaik, 30 maddelik takım değerlendirmesinde 150 üzerinden 112,9 aldı. Kasım 2026.">
+<script>
+(function(){
+  try{
+    var CUR='tr';
+    var saved=localStorage.getItem('mozaik_lang');
+    if(saved && saved!==CUR && location.search.indexOf('l=1')<0){
+      location.replace((CUR==='en'?'tr.html':'index.html')+'?l=1');
+    }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../shared/course.css">
+<link rel="stylesheet" href="../../shared/academy.css">
+<style>
+.rs-note{margin-top:14px;font-size:13.5px;color:var(--cool-gray);display:flex;gap:8px;align-items:flex-start;}
+.rs-note svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--silver-blue);}
+.rs-card{background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:24px;margin-top:4px;}
+.rs-bars{display:grid;gap:14px;}
+.rs-bar{display:grid;grid-template-columns:132px 1fr 96px;gap:14px;align-items:center;font-size:13.5px;}
+.rs-bar .lab{font-weight:600;color:var(--near-black);}
+.rs-bar .track{height:12px;border-radius:99px;background:rgba(104,107,130,.12);overflow:hidden;}
+.rs-bar .fill{display:block;height:100%;border-radius:99px;background:var(--kraken-purple);}
+.rs-bar .val{text-align:right;font-weight:700;color:var(--kraken-purple-deep);font-variant-numeric:tabular-nums;}
+.rs-bar.low .fill{background:#e2495b;}
+.rs-bar.low .val{color:#b01a2b;}
+.rs-bar.total{border-top:1px solid var(--border-gray);padding-top:14px;margin-top:2px;}
+.rs-bar.total .lab{font-family:var(--font-brand);font-size:15px;}
+.rs-bar.total .fill{background:var(--kraken-purple-deep);}
+@media(max-width:720px){.rs-bar{grid-template-columns:1fr 72px;}.rs-bar .track{grid-column:1/-1;order:3;}}
+.rs-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;}
+@media(max-width:720px){.rs-bands{grid-template-columns:1fr;}}
+.rs-band{border:1px solid var(--border-gray);border-radius:14px;padding:14px 16px;background:#fff;}
+.rs-band .r{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--silver-blue);}
+.rs-band .h{font-weight:700;font-size:15px;margin:4px 0 6px;color:var(--near-black);}
+.rs-band p{font-size:13.5px;line-height:1.5;color:var(--cool-gray);margin:0;}
+.rs-band.on{border-color:var(--kraken-purple);box-shadow:0 0 0 2px var(--kraken-purple-subtle);}
+.rs-band.on .r{color:var(--kraken-purple);}
+.rs-band .you{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#fff;background:var(--kraken-purple);border-radius:99px;padding:3px 10px;}
+.rs-list{background:#fff;border:1px solid var(--border-gray);border-radius:18px;overflow:hidden;}
+.rs-item{display:grid;grid-template-columns:34px 1fr 150px 56px;gap:14px;align-items:center;padding:13px 20px;border-top:1px solid var(--border-gray);}
+.rs-item:first-child{border-top:0;}
+.rs-item .n{font-size:12px;font-weight:700;color:var(--silver-blue);font-variant-numeric:tabular-nums;}
+.rs-item .q{font-size:14.5px;line-height:1.45;color:var(--near-black);}
+.rs-item .q .chip{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--neutral-chip-text);background:rgba(104,107,130,.12);border-radius:99px;padding:2px 8px;vertical-align:1px;white-space:nowrap;}
+.rs-item .track{height:10px;border-radius:99px;background:rgba(104,107,130,.12);overflow:hidden;}
+.rs-item .fill{display:block;height:100%;border-radius:99px;background:var(--kraken-purple);}
+.rs-item .v{text-align:right;font-weight:700;font-size:14px;color:var(--kraken-purple-deep);font-variant-numeric:tabular-nums;}
+.rs-item.hi .fill{background:var(--kraken-purple-deep);}
+.rs-item.lo .fill{background:#e2495b;}
+.rs-item.lo .v{color:#b01a2b;}
+@media(max-width:860px){.rs-item{grid-template-columns:30px 1fr 52px;}.rs-item .track{display:none;}}
+.rs-legend{font-size:13px;color:var(--cool-gray);margin:0 0 14px;}
+.rs-back{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:600;color:var(--kraken-purple);text-decoration:none;}
+.rs-back:hover{text-decoration:underline;}
+</style>
+<script>window.MOZAIK = {
+  "lang": "tr",
+  "page": "course",
+  "id": "team-or-meeting-results",
+  "tour": [
+    {
+      "n": "Anket sonuçları",
+      "t": "Hep birlikte ne dedik, {name} 👋",
+      "b": "30 maddelik takım değerlendirmesine Kasım 2026’da verilen 34 anonim yanıt."
+    },
+    {
+      "n": "1 / 1",
+      "t": "Her şey bu sayfada",
+      "b": "Önce dört alan puanı, sonra 30 maddenin tamamı yüksekten düşüğe."
+    }
+  ]
+};</script>
+<script src="../../shared/academy.js" defer></script>
+</head>
+<body>
+<div id="gate"><div class="card" id="gateCard"></div></div>
+<div class="progress" id="progress"></div>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="../../tr.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <a class="backlink" href="../../tr.html">← Academy</a>
+    <a class="langswitch navlang" href="index.html" data-setlang="en">English</a>
+    <div class="spacer"></div>
+    <div class="toc" id="toc">
+      <a href="#headline">Skor</a>
+      <a href="#all">30 madde</a>
+      <a href="#read">Ne söylüyor</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#headline">Skor</a>
+  <a href="#all">30 madde</a>
+  <a href="#read">Ne söylüyor</a>
+  <a href="../tr.html">Eğitim: Takım mı, Toplantı mı?</a>
+</div>
+
+<header class="hero">
+  <span class="eyebrow"><span class="dot"></span><span class="micro" style="color:var(--kraken-purple)">Takım Anketi · Kasım 2026</span></span>
+  <h1>Tüm şirket cevapladı. <em>150 üzerinden 112,9.</em></h1>
+  <p class="sub">Kasım 2026’da 34 kişi, eğitimde kendin için puanlayabileceğin aynı 30 maddeyi puanladı. Anket tamamen anonimdi — isim, e-posta ya da departman sorulmadı. Anket artık kapandı. Sonucun tamamı burada.</p>
+  <div class="hero-meta">
+    <div class="stat"><div class="v">34</div><div class="l">Yanıt</div></div>
+    <div class="stat"><div class="v">112,9</div><div class="l">150 üzerinden</div></div>
+    <div class="stat"><div class="v">%75</div><div class="l">Doluluk</div></div>
+  </div>
+</header>
+
+<div class="wrap">
+<section class="part" id="headline">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">01</div>
+    <div class="part-label">Bölüm I — Skor</div>
+    <h2>Dört alan, her birine bir puan</h2>
+    <p class="lead">Her madde 1–5 arasında puanlandı; maddeler dört alanda toplanıyor. Çubuk, azami puanın ne kadarına ulaştığımızı gösteriyor.</p>
+  </div>
+  <div class="rs-card reveal">
+    <div class="rs-bars">
+      <div class="rs-bar"><span class="lab">Amaç</span><span class="track"><i class="fill" style="width:81%"></i></span><span class="val">20,1 / 25</span></div>
+      <div class="rs-bar low"><span class="lab">İç oyun</span><span class="track"><i class="fill" style="width:69%"></i></span><span class="val">34,6 / 50</span></div>
+      <div class="rs-bar"><span class="lab">Dış oyun</span><span class="track"><i class="fill" style="width:80%"></i></span><span class="val">40,2 / 50</span></div>
+      <div class="rs-bar low"><span class="lab">İyi oluş</span><span class="track"><i class="fill" style="width:72%"></i></span><span class="val">18,0 / 25</span></div>
+      <div class="rs-bar total"><span class="lab">TOPLAM</span><span class="track"><i class="fill" style="width:75%"></i></span><span class="val">112,9 / 150</span></div>
+    </div>
+    <div class="rs-bands">
+      <div class="rs-band"><div class="r">30–60</div><div class="h">Yolun başında — ya da tıkanmış</div><p>Şu an bu, bir ekipten çok aynı takvimi paylaşan bireyler topluluğu gibi. Herkes çoğunlukla kendi işine bakıyor, ortak sahiplenme zayıf ve toplantılar rutine dönmüş. Net bir yöne ve sonucun herkese ait olduğu duygusuna ihtiyaç var.</p></div>
+      <div class="rs-band"><div class="r">61–90</div><div class="h">Krizde güçlü, diğer zamanlarda dalgalı</div><p>Acil bir şey olduğunda ekip toparlanıyor ve iyi iş çıkarıyor. Sıradan haftalarda ise kararlar takılıyor, alt gruplar oluşuyor ve çok fazla enerji sistemin etrafından dolaşmaya gidiyor — tükenmişliğe giden kısa yol.</p></div>
+      <div class="rs-band on"><div class="r">91–120</div><div class="h">İstikrarlı, gelişmeye açık</div><p>Güven zor anlardan geçerek kazanılmış; insanlar birbirinin güçlü yanlarını biliyor ve ekip dışarıya da bakıyor. Şimdiki risk rahatlık: aynı fikirlerin dönüp durduğu konuşmalar. Bilinçli olarak taze fikirleri ve yeni bilgiyi zorlayın.</p><span class="you">Buradayız</span></div>
+      <div class="rs-band"><div class="r">121–150</div><div class="h">Yüksek performans için kurulmuş</div><p>Ekibin içine de dışına da eşit dikkat, teslim etmeyle kazanılmış bir itibar, dürüst tartışma ve karar alındıktan sonra tam bağlılık.</p></div>
+    </div>
+    <div class="rs-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span>Anonim: ankette isim, e-posta ya da departman sorulmadı; sonuçlar yalnızca böyle, toplu olarak paylaşılıyor.</span></div>
+  </div>
+</section>
+
+<section class="part" id="all">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">02</div>
+    <div class="part-label">Bölüm II — 30 maddenin tamamı</div>
+    <h2>Her madde, yüksekten düşüğe</h2>
+    <p class="lead">Hiçbir madde çıkarılmadı, hiçbir puan yuvarlanmadı. 1 = kesinlikle katılmıyorum, 5 = kesinlikle katılıyorum; 34 yanıtın ortalaması.</p>
+  </div>
+  <div class="rs-list reveal">
+    <div class="rs-item hi"><span class="n">05</span><span class="q">Mozaik&#x27;in amacı bana gerçekten ilham veriyor.<span class="chip">Amaç</span></span><span class="track"><i class="fill" style="width:89%"></i></span><span class="v">4,44</span></div>
+    <div class="rs-item hi"><span class="n">22</span><span class="q">Daha akıllı çalışmak ve yenilik yapmak için yeni araç ve teknolojileri deniyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:89%"></i></span><span class="v">4,44</span></div>
+    <div class="rs-item hi"><span class="n">21</span><span class="q">Sektörümüzdeki değişiklikleri takip ediyor, bir adım önde olmanın yollarını arıyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:86%"></i></span><span class="v">4,29</span></div>
+    <div class="rs-item hi"><span class="n">08</span><span class="q">Mozaik&#x27;in başarısı bizim için bireysel başarılardan daha önemli.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:85%"></i></span><span class="v">4,24</span></div>
+    <div class="rs-item hi"><span class="n">16</span><span class="q">Mozaik, sektörde ve müşterileri arasında yüksek performansıyla tanınır.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:85%"></i></span><span class="v">4,24</span></div>
+    <div class="rs-item hi"><span class="n">17</span><span class="q">Kilit paydaşlarımızın (müşteriler, mimarlar, tedarikçiler, iş ortakları) kim olduğunu net olarak biliyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:85%"></i></span><span class="v">4,24</span></div>
+    <div class="rs-item hi"><span class="n">01</span><span class="q">Birlikte, hiçbirimizin tek başına yaratamayacağı bir değer yarattığımızı biliyoruz.<span class="chip">Amaç</span></span><span class="track"><i class="fill" style="width:84%"></i></span><span class="v">4,21</span></div>
+    <div class="rs-item hi"><span class="n">30</span><span class="q">İşler ters gittiğinde hızla toparlanırız.<span class="chip">İyi oluş</span></span><span class="track"><i class="fill" style="width:81%"></i></span><span class="v">4,06</span></div>
+    <div class="rs-item"><span class="n">03</span><span class="q">Bu işi her birimiz için kişisel olarak anlamlı kılan şeyin ne olduğunu biliyoruz.<span class="chip">Amaç</span></span><span class="track"><i class="fill" style="width:79%"></i></span><span class="v">3,94</span></div>
+    <div class="rs-item"><span class="n">18</span><span class="q">Paydaşlarımızın neye ihtiyaç duyduğunu düzenli olarak soruyor, gerektiğinde yaklaşımımızı değiştiriyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:79%"></i></span><span class="v">3,94</span></div>
+    <div class="rs-item"><span class="n">02</span><span class="q">Mozaik olarak neyle tanınmak istediğimize dair net ve ortak bir resmimiz var.<span class="chip">Amaç</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3,91</span></div>
+    <div class="rs-item"><span class="n">19</span><span class="q">Yetkinliklerimizi geliştirmeye ve öğrendiklerimizi birbirimizle paylaşmaya zaman ayırıyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3,91</span></div>
+    <div class="rs-item"><span class="n">20</span><span class="q">İşimizi geliştirebilecek fikir ve trendleri şirketin dışında da arıyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3,88</span></div>
+    <div class="rs-item"><span class="n">29</span><span class="q">Aramıza katılan ve aramızdan ayrılan kişileri özenle karşılıyor ve uğurluyoruz.<span class="chip">İyi oluş</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3,88</span></div>
+    <div class="rs-item"><span class="n">25</span><span class="q">Birbirimize arka çıkarız ve hiçbir arkadaşımızı baltalamayız.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:77%"></i></span><span class="v">3,85</span></div>
+    <div class="rs-item"><span class="n">24</span><span class="q">Gerektiğinde her birimiz bir arkadaşımızın alanını güvenle temsil edebilir.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:75%"></i></span><span class="v">3,76</span></div>
+    <div class="rs-item"><span class="n">09</span><span class="q">Birbirimizi sadece iş arkadaşı olarak değil, insan olarak da tanımaya zaman ayırıyoruz.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:74%"></i></span><span class="v">3,68</span></div>
+    <div class="rs-item"><span class="n">04</span><span class="q">Müşterilerimiz ve birlikte çalıştığımız kişiler, yaptığımız işin değerini görüyor.<span class="chip">Amaç</span></span><span class="track"><i class="fill" style="width:73%"></i></span><span class="v">3,65</span></div>
+    <div class="rs-item"><span class="n">15</span><span class="q">Birlikte bir karar aldığımızda, herkesin buna bağlı kalacağından eminim.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:73%"></i></span><span class="v">3,65</span></div>
+    <div class="rs-item"><span class="n">23</span><span class="q">Toplantıların sonunda temel mesajlarda uzlaşıyoruz; böylece dışarıda hepimiz aynı şeyi söylüyoruz.<span class="chip">Dış oyun</span></span><span class="track"><i class="fill" style="width:72%"></i></span><span class="v">3,62</span></div>
+    <div class="rs-item"><span class="n">28</span><span class="q">Birbirimizin katkılarını düzenli olarak takdir ediyor ve kutluyoruz.<span class="chip">İyi oluş</span></span><span class="track"><i class="fill" style="width:72%"></i></span><span class="v">3,62</span></div>
+    <div class="rs-item lo"><span class="n">14</span><span class="q">Her birimizin neyi daha iyi yapması gerektiği konusunda birbirimize karşı dürüstüz.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:69%"></i></span><span class="v">3,47</span></div>
+    <div class="rs-item lo"><span class="n">10</span><span class="q">Burada fikrimi söylemek ve bir arkadaşıma itiraz etmek güvenli — ve bunu saygıyla yapıyoruz.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3,41</span></div>
+    <div class="rs-item lo"><span class="n">12</span><span class="q">Birbirimize nasıl davranacağımız konusunda anlaştık ve buna uyuyoruz.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3,41</span></div>
+    <div class="rs-item lo"><span class="n">27</span><span class="q">İş yükümüzü önceliklendiriyoruz; böylece yönetilebilir kalıyor.<span class="chip">İyi oluş</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3,41</span></div>
+    <div class="rs-item lo"><span class="n">06</span><span class="q">Hepimiz, ortak hedeflerimize doğru aynı yönde ilerliyoruz.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3,38</span></div>
+    <div class="rs-item lo"><span class="n">07</span><span class="q">Ekibimiz, ulaşması gereken hedefler için doğru büyüklükte.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3,38</span></div>
+    <div class="rs-item lo"><span class="n">13</span><span class="q">Zor konuları geçiştirmek ya da kulis konuşmalarına taşımak yerine doğrudan konuşuyoruz.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:65%"></i></span><span class="v">3,24</span></div>
+    <div class="rs-item lo"><span class="n">26</span><span class="q">Toplantılardan genellikle girdiğimden daha enerjik ve odaklı çıkarım.<span class="chip">İyi oluş</span></span><span class="track"><i class="fill" style="width:61%"></i></span><span class="v">3,03</span></div>
+    <div class="rs-item lo"><span class="n">11</span><span class="q">Kararlar, sürece çok fazla kişinin dahil olması yüzünden yavaşlamıyor.<span class="chip">İç oyun</span></span><span class="track"><i class="fill" style="width:55%"></i></span><span class="v">2,76</span></div>
+  </div>
+  <a class="rs-back" href="../tr.html">Eğitime git, kendi ekibini puanla →</a>
+</section>
+<section class="part" id="read">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">03</div>
+    <div class="part-label">Bölüm III — Ne söylüyor</div>
+    <h2>Rakamların söylediği üç şey</h2>
+    <p class="lead">Yüksek puanlarla düşük puanlar birlikte okunduğunda aynı yeri işaret ediyor.</p>
+  </div>
+  <article class="card-c reveal anchor">
+    <div class="card-top"><span class="ctag">Fikir 01</span><span class="ckicker">Amaç</span></div>
+    <h3>Sorun inanç değil</h3>
+    <p class="desc">Anketin en yüksek iki puanı <b>“Mozaik’in amacı bana gerçekten ilham veriyor” (4,44)</b> ve yeni araç/teknoloji denemeye açıklığımız (4,44). “Mozaik’in başarısı bireysel başarılardan önemli” maddesi 4,24 geldi. İnsanlar işe inanıyor, müşteriye verdiğimiz değeri yüksek puanlıyor ve piyasanın da bunu gördüğünü düşünüyor. Sorun neyse, bağlılık değil.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Artık “neden”i anlatmaya gerek yok; o yerleşmiş. Enerjiyi “nasıl”a ayır.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik’te:</b> Amaç, azami puanın %81’i — en güçlü alanımız ve en çok konuştuğumuz alan.</div></div>
+    </div>
+  </article>
+  <article class="card-c reveal anchor">
+    <div class="card-top"><span class="ctag">Fikir 02</span><span class="ckicker">İç oyun</span></div>
+    <h3>Tıkanıklık kararların alınma biçiminde</h3>
+    <p class="desc">Otuz maddeden yalnızca biri 3,0’ın altına düştü: <b>“Kararlar, sürece çok fazla kişinin dahil olması yüzünden yavaşlamıyor” — 2,76</b>. Hemen yanında zor konuları doğrudan konuşmak (3,24), aynı yöne ilerlemek (3,38) ve ekibin hedefler için doğru büyüklükte olması (3,38) var. İç oyun %69 ile en zayıf alanımız; diğerlerinin on puandan fazla gerisinde.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Tekrar eden her karar için bir karar verici belirle ve kimin odada olmasına gerek olmadığını açıkça söyle.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik’te:</b> En düşük on maddenin sekizi, piyasayla değil, birbirimizle çalışma biçimimizle ilgili.</div></div>
+    </div>
+  </article>
+  <article class="card-c reveal anchor">
+    <div class="card-top"><span class="ctag">Fikir 03</span><span class="ckicker">İyi oluş</span></div>
+    <h3>Toplantılar verdiğinden fazlasını alıyor</h3>
+    <p class="desc"><b>“Toplantılardan genellikle girdiğimden daha enerjik ve odaklı çıkarım” maddesi 3,03</b> — anketin ikinci en düşüğü. İş yükünü yönetilebilir tutacak şekilde önceliklendirmek 3,41, toplantı sonunda temel mesajlarda uzlaşmak 3,62 geldi. Karar tıkanıklığının insanların haftasına yansıyan maliyeti bu.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Daha az kişi, net bir çıktı ve son iki dakikada “dışarıda ne söyleyeceğiz” uzlaşması.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik’te:</b> İyi oluş %72 — içindeki tek parlak nokta, işler ters gittiğinde hızla toparlanmamız (4,06).</div></div>
+    </div>
+  </article>
+</section>
+</div>
+
+<section class="cta">
+  <div class="inner">
+    <div class="reveal">
+      <span class="micro" style="color:rgba(255,255,255,0.7)">Hatırlanması gereken tek şey</span>
+      <h2 style="margin-top:14px;">Önümüzdeki yıla taşınacak iki rakam.</h2>
+      <p>4,44, insanların Mozaik’in gittiği yere inandığını söylüyor. 2,76 ise ilerlemelerini zorlaştırdığımızı. İkincisini düzeltmek, birincisini kazanmaktan daha ucuz — birincisini zaten kazandık.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="p"><div class="n">01 — Amaç</div><div class="t">Azami puanın %81’i. En güçlü alan.</div></div>
+      <div class="p"><div class="n">02 — Kararlar</div><div class="t">2,76. 3’ün altındaki tek puan.</div></div>
+      <div class="p"><div class="n">03 — Toplantılar</div><div class="t">3,03. Enerji veriyor değil, alıyor.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="inner">
+    <a class="brand" href="../../tr.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <div class="src">Kaynak: Mozaik Takım Anketi, Kasım 2026 — 34 anonim yanıt; Google Form ile toplandı, yalnızca toplu olarak raporlanıyor. Maddeler Nick Pope’un <b>Are You a Team or a Meeting?</b> kitabından uyarlanmıştır. Kraken Tasarım Sistemi ile biçimlendirilmiştir.</div>
+  </div>
+</footer>
+
+<script src="../../shared/course.js" defer></script>
+</body>
+</html>
