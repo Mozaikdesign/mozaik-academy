@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Survey Results — Mozaik Academy</title>
+<meta name="description" content="What all 34 answers said: Mozaik scored 112.9 out of 150 on the 30-statement team check, November 2026.">
+<script>
+(function(){
+  try{
+    var CUR='en';
+    var saved=localStorage.getItem('mozaik_lang');
+    if(saved && saved!==CUR && location.search.indexOf('l=1')<0){
+      location.replace((CUR==='en'?'tr.html':'index.html')+'?l=1');
+    }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../shared/course.css">
+<link rel="stylesheet" href="../../shared/academy.css">
+<style>
+.rs-note{margin-top:14px;font-size:13.5px;color:var(--cool-gray);display:flex;gap:8px;align-items:flex-start;}
+.rs-note svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--silver-blue);}
+.rs-card{background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:24px;margin-top:4px;}
+.rs-bars{display:grid;gap:14px;}
+.rs-bar{display:grid;grid-template-columns:132px 1fr 96px;gap:14px;align-items:center;font-size:13.5px;}
+.rs-bar .lab{font-weight:600;color:var(--near-black);}
+.rs-bar .track{height:12px;border-radius:99px;background:rgba(104,107,130,.12);overflow:hidden;}
+.rs-bar .fill{display:block;height:100%;border-radius:99px;background:var(--kraken-purple);}
+.rs-bar .val{text-align:right;font-weight:700;color:var(--kraken-purple-deep);font-variant-numeric:tabular-nums;}
+.rs-bar.low .fill{background:#e2495b;}
+.rs-bar.low .val{color:#b01a2b;}
+.rs-bar.total{border-top:1px solid var(--border-gray);padding-top:14px;margin-top:2px;}
+.rs-bar.total .lab{font-family:var(--font-brand);font-size:15px;}
+.rs-bar.total .fill{background:var(--kraken-purple-deep);}
+@media(max-width:720px){.rs-bar{grid-template-columns:1fr 72px;}.rs-bar .track{grid-column:1/-1;order:3;}}
+.rs-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;}
+@media(max-width:720px){.rs-bands{grid-template-columns:1fr;}}
+.rs-band{border:1px solid var(--border-gray);border-radius:14px;padding:14px 16px;background:#fff;}
+.rs-band .r{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--silver-blue);}
+.rs-band .h{font-weight:700;font-size:15px;margin:4px 0 6px;color:var(--near-black);}
+.rs-band p{font-size:13.5px;line-height:1.5;color:var(--cool-gray);margin:0;}
+.rs-band.on{border-color:var(--kraken-purple);box-shadow:0 0 0 2px var(--kraken-purple-subtle);}
+.rs-band.on .r{color:var(--kraken-purple);}
+.rs-band .you{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#fff;background:var(--kraken-purple);border-radius:99px;padding:3px 10px;}
+.rs-list{background:#fff;border:1px solid var(--border-gray);border-radius:18px;overflow:hidden;}
+.rs-item{display:grid;grid-template-columns:34px 1fr 150px 56px;gap:14px;align-items:center;padding:13px 20px;border-top:1px solid var(--border-gray);}
+.rs-item:first-child{border-top:0;}
+.rs-item .n{font-size:12px;font-weight:700;color:var(--silver-blue);font-variant-numeric:tabular-nums;}
+.rs-item .q{font-size:14.5px;line-height:1.45;color:var(--near-black);}
+.rs-item .q .chip{display:inline-block;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--neutral-chip-text);background:rgba(104,107,130,.12);border-radius:99px;padding:2px 8px;vertical-align:1px;white-space:nowrap;}
+.rs-item .track{height:10px;border-radius:99px;background:rgba(104,107,130,.12);overflow:hidden;}
+.rs-item .fill{display:block;height:100%;border-radius:99px;background:var(--kraken-purple);}
+.rs-item .v{text-align:right;font-weight:700;font-size:14px;color:var(--kraken-purple-deep);font-variant-numeric:tabular-nums;}
+.rs-item.hi .fill{background:var(--kraken-purple-deep);}
+.rs-item.lo .fill{background:#e2495b;}
+.rs-item.lo .v{color:#b01a2b;}
+@media(max-width:860px){.rs-item{grid-template-columns:30px 1fr 52px;}.rs-item .track{display:none;}}
+.rs-legend{font-size:13px;color:var(--cool-gray);margin:0 0 14px;}
+.rs-back{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:600;color:var(--kraken-purple);text-decoration:none;}
+.rs-back:hover{text-decoration:underline;}
+</style>
+<script>window.MOZAIK = {
+  "lang": "en",
+  "page": "course",
+  "id": "team-or-meeting-results",
+  "tour": [
+    {
+      "n": "Survey results",
+      "t": "Here is what we all said, {name} 👋",
+      "b": "34 anonymous answers to the 30-statement team check, November 2026."
+    },
+    {
+      "n": "1 / 1",
+      "t": "Everything is on this page",
+      "b": "Four area scores, then all 30 statements from highest to lowest."
+    }
+  ]
+};</script>
+<script src="../../shared/academy.js" defer></script>
+</head>
+<body>
+<div id="gate"><div class="card" id="gateCard"></div></div>
+<div class="progress" id="progress"></div>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="../../index.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <a class="backlink" href="../../index.html">← Academy</a>
+    <a class="langswitch navlang" href="tr.html" data-setlang="tr">Türkçe</a>
+    <div class="spacer"></div>
+    <div class="toc" id="toc">
+      <a href="#headline">The score</a>
+      <a href="#all">All 30 statements</a>
+      <a href="#read">What it says</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#headline">The score</a>
+  <a href="#all">All 30 statements</a>
+  <a href="#read">What it says</a>
+  <a href="../index.html">Training: Are You a Team or a Meeting?</a>
+</div>
+
+<header class="hero">
+  <span class="eyebrow"><span class="dot"></span><span class="micro" style="color:var(--kraken-purple)">Team Survey · November 2026</span></span>
+  <h1>The whole company answered. <em>112.9 out of 150.</em></h1>
+  <p class="sub">In November 2026, 34 people rated the same 30 statements you can rate for yourself in the training. The survey was anonymous — no name, no email, no department. It is now closed. Here is the whole result, nothing held back.</p>
+  <div class="hero-meta">
+    <div class="stat"><div class="v">34</div><div class="l">Responses</div></div>
+    <div class="stat"><div class="v">112.9</div><div class="l">Out of 150</div></div>
+    <div class="stat"><div class="v">75%</div><div class="l">Of the maximum</div></div>
+  </div>
+</header>
+
+<div class="wrap">
+<section class="part" id="headline">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">01</div>
+    <div class="part-label">Part I — The score</div>
+    <h2>Four areas, one number each</h2>
+    <p class="lead">Each statement was scored 1 to 5 and the statements are grouped into four areas. The bar shows how much of the maximum we reached.</p>
+  </div>
+  <div class="rs-card reveal">
+    <div class="rs-bars">
+      <div class="rs-bar"><span class="lab">Purpose</span><span class="track"><i class="fill" style="width:81%"></i></span><span class="val">20.1 / 25</span></div>
+      <div class="rs-bar low"><span class="lab">Inner game</span><span class="track"><i class="fill" style="width:69%"></i></span><span class="val">34.6 / 50</span></div>
+      <div class="rs-bar"><span class="lab">Outer game</span><span class="track"><i class="fill" style="width:80%"></i></span><span class="val">40.2 / 50</span></div>
+      <div class="rs-bar low"><span class="lab">Wellbeing</span><span class="track"><i class="fill" style="width:72%"></i></span><span class="val">18.0 / 25</span></div>
+      <div class="rs-bar total"><span class="lab">Total</span><span class="track"><i class="fill" style="width:75%"></i></span><span class="val">112.9 / 150</span></div>
+    </div>
+    <div class="rs-bands">
+      <div class="rs-band"><div class="r">30–60</div><div class="h">Just starting out — or stuck</div><p>Right now this feels more like a group of individuals sharing a calendar than a team. People mostly look after their own tasks, the shared commitment is thin, and meetings drift into routine. It needs clear direction and a sense that everyone owns the result.</p></div>
+      <div class="rs-band"><div class="r">61–90</div><div class="h">Strong in a crisis, uneven the rest of the time</div><p>When something is urgent the team pulls together and performs. In ordinary weeks decisions stall, sub-groups form and too much effort goes into working around the system — a fast route to burnout.</p></div>
+      <div class="rs-band on"><div class="r">91–120</div><div class="h">Steady, with room to grow</div><p>Trust has been earned through hard moments; people know each other&#x27;s strengths and the team looks outward. The risk now is comfort: conversations that recycle familiar ideas. Push deliberately for fresh thinking and new information.</p><span class="you">Where we landed</span></div>
+      <div class="rs-band"><div class="r">121–150</div><div class="h">Built for high performance</div><p>Equal attention inside and outside the team, a reputation for delivering, honest debate and full commitment once a decision is made.</p></div>
+    </div>
+    <div class="rs-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span>Anonymous: the survey asked for no name, email or department, and results are only ever shared like this — as a whole.</span></div>
+  </div>
+</section>
+
+<section class="part" id="all">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">02</div>
+    <div class="part-label">Part II — All 30 statements</div>
+    <h2>Every statement, highest to lowest</h2>
+    <p class="lead">Nothing is left out and nothing is rounded away. 1 = strongly disagree, 5 = strongly agree, averaged across all 34 answers.</p>
+  </div>
+  <div class="rs-list reveal">
+    <div class="rs-item hi"><span class="n">05</span><span class="q">Our team&#x27;s purpose genuinely motivates me.<span class="chip">Purpose</span></span><span class="track"><i class="fill" style="width:89%"></i></span><span class="v">4.44</span></div>
+    <div class="rs-item hi"><span class="n">22</span><span class="q">We try new tools and technology to work smarter and innovate.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:89%"></i></span><span class="v">4.44</span></div>
+    <div class="rs-item hi"><span class="n">21</span><span class="q">We keep an eye on changes in our industry and look for ways to stay ahead.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:86%"></i></span><span class="v">4.29</span></div>
+    <div class="rs-item hi"><span class="n">08</span><span class="q">Team success matters more to us than individual wins.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:85%"></i></span><span class="v">4.24</span></div>
+    <div class="rs-item hi"><span class="n">16</span><span class="q">Our team is known across the company for performing at a high level.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:85%"></i></span><span class="v">4.24</span></div>
+    <div class="rs-item hi"><span class="n">17</span><span class="q">We&#x27;re clear on who our key stakeholders are.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:85%"></i></span><span class="v">4.24</span></div>
+    <div class="rs-item hi"><span class="n">01</span><span class="q">We know what value we create together that none of us could deliver alone.<span class="chip">Purpose</span></span><span class="track"><i class="fill" style="width:84%"></i></span><span class="v">4.21</span></div>
+    <div class="rs-item hi"><span class="n">30</span><span class="q">We recover quickly when things go wrong.<span class="chip">Wellbeing</span></span><span class="track"><i class="fill" style="width:81%"></i></span><span class="v">4.06</span></div>
+    <div class="rs-item"><span class="n">03</span><span class="q">We know what makes this work personally meaningful for each of us.<span class="chip">Purpose</span></span><span class="track"><i class="fill" style="width:79%"></i></span><span class="v">3.94</span></div>
+    <div class="rs-item"><span class="n">18</span><span class="q">We regularly check what our stakeholders need and change our approach when needed.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:79%"></i></span><span class="v">3.94</span></div>
+    <div class="rs-item"><span class="n">02</span><span class="q">We share a clear picture of what we want this team to be known for.<span class="chip">Purpose</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3.91</span></div>
+    <div class="rs-item"><span class="n">19</span><span class="q">We set aside time to build our skills and pass on what we learn to each other.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3.91</span></div>
+    <div class="rs-item"><span class="n">20</span><span class="q">We look outside the team for ideas and trends that could improve our work.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3.88</span></div>
+    <div class="rs-item"><span class="n">29</span><span class="q">We handle people joining and leaving the team with care.<span class="chip">Wellbeing</span></span><span class="track"><i class="fill" style="width:78%"></i></span><span class="v">3.88</span></div>
+    <div class="rs-item"><span class="n">25</span><span class="q">We have each other&#x27;s backs and never undermine a teammate.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:77%"></i></span><span class="v">3.85</span></div>
+    <div class="rs-item"><span class="n">24</span><span class="q">Any of us can confidently represent a teammate&#x27;s area when needed.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:75%"></i></span><span class="v">3.76</span></div>
+    <div class="rs-item"><span class="n">09</span><span class="q">We make time to know each other as people, not just as co-workers.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:74%"></i></span><span class="v">3.68</span></div>
+    <div class="rs-item"><span class="n">04</span><span class="q">The people we work for and with can see the value of what our team does.<span class="chip">Purpose</span></span><span class="track"><i class="fill" style="width:73%"></i></span><span class="v">3.65</span></div>
+    <div class="rs-item"><span class="n">15</span><span class="q">Once we decide something as a team, I trust everyone to follow through.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:73%"></i></span><span class="v">3.65</span></div>
+    <div class="rs-item"><span class="n">23</span><span class="q">We leave meetings agreed on the key messages, so we all say the same thing outside.<span class="chip">Outer game</span></span><span class="track"><i class="fill" style="width:72%"></i></span><span class="v">3.62</span></div>
+    <div class="rs-item"><span class="n">28</span><span class="q">We regularly recognise and celebrate each other&#x27;s contributions.<span class="chip">Wellbeing</span></span><span class="track"><i class="fill" style="width:72%"></i></span><span class="v">3.62</span></div>
+    <div class="rs-item lo"><span class="n">14</span><span class="q">We&#x27;re honest with each other about what each of us needs to get better at.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:69%"></i></span><span class="v">3.47</span></div>
+    <div class="rs-item lo"><span class="n">10</span><span class="q">I can speak up and challenge a colleague here safely — and we do it respectfully.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3.41</span></div>
+    <div class="rs-item lo"><span class="n">12</span><span class="q">We&#x27;ve agreed how we behave with each other, and we stick to it.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3.41</span></div>
+    <div class="rs-item lo"><span class="n">27</span><span class="q">We prioritise our workload so that it stays manageable.<span class="chip">Wellbeing</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3.41</span></div>
+    <div class="rs-item lo"><span class="n">06</span><span class="q">We pull in the same direction, towards objectives we all share.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3.38</span></div>
+    <div class="rs-item lo"><span class="n">07</span><span class="q">The team has the right number of people for what it needs to achieve.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:68%"></i></span><span class="v">3.38</span></div>
+    <div class="rs-item lo"><span class="n">13</span><span class="q">We raise difficult issues directly instead of avoiding them or taking them to side conversations.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:65%"></i></span><span class="v">3.24</span></div>
+    <div class="rs-item lo"><span class="n">26</span><span class="q">I usually leave team meetings with more energy and focus than I came in with.<span class="chip">Wellbeing</span></span><span class="track"><i class="fill" style="width:61%"></i></span><span class="v">3.03</span></div>
+    <div class="rs-item lo"><span class="n">11</span><span class="q">Decisions aren&#x27;t held up by too many people needing to be involved.<span class="chip">Inner game</span></span><span class="track"><i class="fill" style="width:55%"></i></span><span class="v">2.76</span></div>
+  </div>
+  <a class="rs-back" href="../index.html">Go to the training and score your own team →</a>
+</section>
+<section class="part" id="read">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">03</div>
+    <div class="part-label">Part III — What it says</div>
+    <h2>Three things the numbers are telling us</h2>
+    <p class="lead">Read together, the high scores and the low ones point at the same thing.</p>
+  </div>
+  <article class="card-c reveal anchor">
+    <div class="card-top"><span class="ctag">Concept 01</span><span class="ckicker">Purpose</span></div>
+    <h3>Belief is not the problem</h3>
+    <p class="desc">The two highest scores in the whole survey are <b>“Mozaik’s purpose genuinely motivates me” (4.44)</b> and our appetite for new tools (4.44). “Team success matters more than individual wins” came back at 4.24. People are bought in, they rate what we do for customers highly, and they think the market sees it too. Whatever is wrong, it is not commitment.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Stop selling the why. It has landed. Spend that energy on the how.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Purpose scored 81% of maximum — our strongest area, and the one we talk about most.</div></div>
+    </div>
+  </article>
+  <article class="card-c reveal anchor">
+    <div class="card-top"><span class="ctag">Concept 02</span><span class="ckicker">Inner game</span></div>
+    <h3>The jam is in how decisions get made</h3>
+    <p class="desc">One statement out of thirty fell below 3.0: <b>“Decisions aren’t held up by too many people needing to be involved” — 2.76</b>. Around it sit raising hard issues directly (3.24), pulling in the same direction (3.38) and having the right number of people for the goals (3.38). The inner game is our weakest area at 69%, more than ten points behind everything else.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Name a decider for each recurring decision, and say out loud who does not need to be in the room.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Eight of the ten lowest-scoring statements are about how we work with each other, not about the market.</div></div>
+    </div>
+  </article>
+  <article class="card-c reveal anchor">
+    <div class="card-top"><span class="ctag">Concept 03</span><span class="ckicker">Wellbeing</span></div>
+    <h3>Meetings take more energy than they give</h3>
+    <p class="desc"><b>“I usually leave team meetings with more energy and focus than I came in with” scored 3.03</b> — the second lowest in the survey. Prioritising the workload so it stays manageable came back at 3.41, and leaving meetings agreed on the key messages at 3.62. That is the cost of the decision bottleneck showing up in people’s weeks.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Fewer people, a named outcome, and a last two minutes spent agreeing what we will each say outside the room.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Wellbeing scored 72% — and the one bright spot inside it is that we recover fast when things go wrong (4.06).</div></div>
+    </div>
+  </article>
+</section>
+</div>
+
+<section class="cta">
+  <div class="inner">
+    <div class="reveal">
+      <span class="micro" style="color:rgba(255,255,255,0.7)">The one thing to remember</span>
+      <h2 style="margin-top:14px;">Two numbers worth carrying into next year.</h2>
+      <p>4.44 says people believe in where Mozaik is going. 2.76 says we make it hard for them to move. Fixing the second is cheaper than earning the first — and we already earned the first.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="p"><div class="n">01 — Purpose</div><div class="t">81% of maximum. The strongest area.</div></div>
+      <div class="p"><div class="n">02 — Decisions</div><div class="t">2.76. The only score below 3.</div></div>
+      <div class="p"><div class="n">03 — Meetings</div><div class="t">3.03. Energy out, not in.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="inner">
+    <a class="brand" href="../../index.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <div class="src">Source: Mozaik Takım Anketi, November 2026 — 34 anonymous responses, collected on a Google Form and reported in aggregate only. Statements adapted from Nick Pope, <b>Are You a Team or a Meeting?</b> Styled with the Kraken Design System.</div>
+  </div>
+</footer>
+
+<script src="../../shared/course.js" defer></script>
+</body>
+</html>
