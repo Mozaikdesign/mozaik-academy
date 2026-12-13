@@ -22,44 +22,20 @@
 <style>
 .jumplink{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:600;color:var(--kraken-purple);text-decoration:none;}
 .jumplink:hover{text-decoration:underline;}
-.tc-legend{margin-top:22px;font-size:13px;color:var(--cool-gray);background:var(--d-box);border-radius:12px;padding:12px 16px;line-height:1.5;}
-.tc-private{margin-top:10px;font-size:12.5px;color:var(--cool-gray);display:flex;gap:8px;align-items:center;}
-.tc-private svg{width:15px;height:15px;color:var(--kraken-purple);flex:0 0 auto;}
-.tc-area{margin-top:26px;background:#fff;border:1px solid var(--border-gray);border-radius:18px;overflow:hidden;}
-.tc-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--kraken-purple-subtle);}
-.tc-head h3{margin:0;font-family:var(--font-brand);font-size:18px;letter-spacing:-.3px;color:var(--kraken-purple-deep);}
-.tc-head .sub{margin-left:auto;font-size:13px;font-weight:700;color:var(--kraken-purple-deep);white-space:nowrap;}
-.tc-row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 20px;border-top:1px solid var(--border-gray);}
-.tc-row .n{font-size:12px;font-weight:700;color:var(--silver-blue);}
-.tc-row .q{font-size:14.5px;line-height:1.45;color:var(--near-black);}
-.tc-opts{display:flex;gap:6px;}
-.tc-opts button{width:38px;height:38px;border-radius:10px;border:1px solid var(--border-gray);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--cool-gray);cursor:pointer;transition:all .15s;}
-.tc-opts button:hover{border-color:var(--kraken-purple);color:var(--kraken-purple);}
-.tc-opts button[aria-pressed="true"]{background:var(--kraken-purple);border-color:var(--kraken-purple);color:#fff;}
-@media(max-width:720px){.tc-row{grid-template-columns:28px 1fr;}.tc-opts{grid-column:2;}.tc-opts button{width:44px;height:40px;}}
-.tc-result{margin-top:30px;background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:24px;}
-.tc-result h3{margin:0 0 4px;font-family:var(--font-brand);font-size:20px;letter-spacing:-.3px;}
-.tc-prog{font-size:13px;color:var(--cool-gray);}
-.tc-bars{display:grid;gap:12px;margin-top:18px;}
-.tc-bar{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:13.5px;}
-.tc-bar .lab{font-weight:600;color:var(--near-black);}
-.tc-bar .track{height:12px;border-radius:99px;background:var(--d-box);overflow:hidden;}
-.tc-bar .fill{display:block;height:100%;width:0;border-radius:99px;background:var(--kraken-purple);transition:width .4s;}
-.tc-bar .val{text-align:right;font-weight:700;color:var(--kraken-purple-deep);font-variant-numeric:tabular-nums;}
-.tc-bar.total .fill{background:var(--kraken-purple-deep);}
-.tc-bar.low .fill{background:var(--d-bad);}
-.tc-verdict{margin-top:20px;border-radius:14px;padding:16px 18px;background:var(--d-box);font-size:14.5px;line-height:1.55;color:var(--cool-gray);}
-.tc-verdict.on{background:var(--kraken-purple);color:#fff;}
-.tc-verdict.on b{color:#fff;}
-.tc-verdict .w{display:block;margin-top:8px;font-size:13.5px;opacity:.92;}
-.tc-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;}
-@media(max-width:720px){.tc-bands{grid-template-columns:1fr;}}
-.tc-band{border:1px solid var(--border-gray);border-radius:14px;padding:14px 16px;background:#fff;transition:all .2s;}
-.tc-band .r{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--kraken-purple);}
-.tc-band .h{font-weight:700;font-size:15px;margin:4px 0 6px;color:var(--near-black);}
-.tc-band p{font-size:13.5px;line-height:1.5;color:var(--cool-gray);margin:0;}
-.tc-band.on{border-color:var(--kraken-purple);box-shadow:0 0 0 2px var(--kraken-purple-subtle);}
-.tc-reset{margin-top:16px;font:inherit;font-size:13px;font-weight:600;color:var(--cool-gray);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;}
+.wk{margin-top:26px;background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:22px 24px;}
+.wk h4{margin:0 0 6px;font-family:var(--font-brand);font-size:17px;letter-spacing:-.2px;color:var(--near-black);}
+.wk .how{font-size:13px;color:var(--cool-gray);margin:0 0 16px;}
+.wk ol{margin:0;padding-left:20px;}
+.wk ol li{font-size:14.5px;line-height:1.5;color:var(--near-black);margin-bottom:14px;}
+.wk .ruled{border-bottom:1px dashed var(--border-gray);height:30px;}
+.wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px;}
+@media(max-width:720px){.wk-grid{grid-template-columns:1fr;}}
+.wk-q{border:1px solid var(--border-gray);border-radius:14px;padding:14px 16px;background:var(--bg-2);}
+.wk-q .lab{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--kraken-purple);}
+.wk-q .h{font-weight:700;font-size:15px;margin:4px 0 8px;color:var(--near-black);}
+.wk-q ul{margin:0 0 10px;padding-left:18px;}
+.wk-q li{font-size:13.5px;line-height:1.5;color:var(--cool-gray);margin-bottom:4px;}
+@media print{nav.top,.mobile-menu,.progress,.cta,footer.foot,#gate,.userchip,.jumplink{display:none!important;}.wk,.wk-q{break-inside:avoid;}}
 .dl-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;}
 .dl{flex:1 1 320px;display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:#fff;border:1px solid var(--border-gray);border-radius:16px;padding:18px 20px;transition:border-color .2s,box-shadow .2s;}
 .dl:hover{border-color:var(--kraken-purple);box-shadow:0 10px 30px rgba(40,30,90,.10);text-decoration:none;}
@@ -145,6 +121,9 @@
       <a href="#c10">İç oyun</a>
       <a href="#c11">Dış oyun</a>
       <a href="#c12">İyi oluş</a>
+      <a href="#part04">Kim</a>
+      <a href="#part05">Ne</a>
+      <a href="#atolye">Atölye</a>
             <a href="results/tr.html">Sonuçlarımız</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -165,6 +144,9 @@
   <a href="#c10">İç oyun</a>
   <a href="#c11">Dış oyun</a>
   <a href="#c12">İyi oluş</a>
+  <a href="#part04">Kim</a>
+  <a href="#part05">Ne</a>
+  <a href="#atolye">Atölye</a>
     <a href="results/tr.html">Sonuçlarımız</a>
 </div>
 
@@ -173,7 +155,8 @@
   <h1>Bir grup meşgul insan takım değildir. <em>Takım olmak bir tercihtir.</em></h1>
     <p class="sub">Nick Pope’un <i>Are You a Team or a Meeting?</i> (Takım mısınız, Toplantı mı?) kitabından on iki fikir, Mozaik ekibi için yeniden çizildi — takımlar neden kendiliğinden oluşmaz, yüksek performanslı takımların beş zihniyeti ve her takımın ilgilenmesi gereken dört alan.</p>
   <div class="hero-meta">
-    <div class="stat"><div class="v count" style="color:var(--kraken-purple)">12</div><div class="l">Fikir</div></div>
+        <div class="stat"><div class="v count" style="color:var(--kraken-purple)">20</div><div class="l">Fikir</div></div>
+    <div class="stat"><div class="v count">2</div><div class="l">Atölye egzersizi</div></div>
     <div class="stat"><div class="v count">5</div><div class="l">Takım zihniyeti</div></div>
     </div>
     <a class="jumplink" href="results/tr.html">Tüm şirket bunu Kasım 2026’da cevapladı — sonuçlara bak</a>
@@ -364,6 +347,156 @@
       <div class="mozaik"><span class="pin">★</span><div><b>Mozaik’te:</b> Büyük bir proje montajından ya da yıl sonu yoğunluğundan sonra toparlanmayı, teslimat kadar dikkatle planlayın.</div></div>
     </div>
   </article>
+</section>
+
+<section class="part" id="part04">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">04</div>
+    <div class="part-label">Bölüm IV — "Kim"</div>
+    <h2>Odada kim var?</h2>
+    <p class="lead">Kasım anketinde otuz maddeden yalnızca biri 3'ün altına düştü: "Kararlar, sürece çok fazla kişinin dahil olması yüzünden yavaşlamıyor" — <b>2,76</b>. Hemen yanında "Ekibimiz, ulaşması gereken hedefler için doğru büyüklükte" — <b>3,38</b>. Bu bölüm o iki rakamın arkasındaki mekaniği anlatıyor.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c13">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Fikir 13</span><span class="ckicker">Kim</span></div>
+    <h3>İlişki matematiği acımasızdır</h3>
+    <p class="desc">Bir ekibe her yeni kişi bir kişi eklemez; <b>bir sürü yeni ilişki ekler</b>. Üç kişide yönetilecek üç ikili ilişki vardır; altı kişide 15, dokuzda 36, on ikide 66, on dörtte 91. İşin karmaşıklığı aynı kalsa bile, birbirini hizada tutmanın maliyeti katlanarak büyür. Araştırmacıların üzerinde uzlaştığı aralık bu yüzden dar: karmaşık, birbirine bağlı işlerde <b>üç ila sekiz kişilik ekipler</b> dokuz ve üzerini düzenli olarak geride bırakıyor.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> "Bir kişi daha katılsa ne olur ki?" sorusunun cevabı hiçbir zaman "bir kişi" değildir.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> 3 kişi → 3 ilişki · 6 → 15 · 9 → 36 · 12 → 66 · 14 → 91. Düzenli toplantılarımızın kaç tanesi 9'un üstünde?</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c14">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></span><span class="ctag">Fikir 14</span><span class="ckicker">Kim</span></div>
+    <h3>Kalabalıkta herkes biraz daha az çeker</h3>
+    <p class="desc">1913'te Fransız mühendis Max Ringelmann halat çekmeyi ölçtü: insan sayısı arttıkça <b>kişi başına düşen güç düştü</b>. Kötü niyet değil, insan doğası — kalabalıkta sorumluluk dağılır ve kimse tam olarak sahiplenmez. Sosyal psikolojide buna sosyal kaytarma deniyor; aynı mekanizma, büyük gruplarda kimsenin müdahale etmemesinin de nedeni. Toplantı büyüdükçe sessizleşmenin, kararın "bir sonraki sefere" kalmasının arkasında bu var.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Sessizlik uzlaşma değildir. Çoğu zaman sorumluluğun dağılmış olmasıdır.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Tekrar eden her karar için tek bir karar verici belirleyin ve kimin odada olmasına gerek olmadığını açıkça söyleyin. Bilgilendirilmek, katılmakla aynı şey değil.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c15">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-target"/></svg></span><span class="ctag">Fikir 15</span><span class="ckicker">Kim</span></div>
+    <h3>Takım değil, kadro</h3>
+    <p class="desc">Ekibi küçültmek insanları dışarıda bırakmak gibi hissettirir; o yüzden çoğu lider şişkinliğe katlanır. Spor ve yazılım dünyasının çözümü farklı bir kelime: <b>kadro</b>. Çekirdek bir grup işi yürütür, geniş kadro ise gerektiğinde danışılır, bilgilendirilir ve sahaya çıkar. Performans koçu Owen Eastwood'un <i>Belonging</i> kitabında anlattığı gibi: aidiyet, herkesin her maçta oynamasıyla değil, herkesin orada olmayı hak ettiğini bilmesiyle kurulur.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Çekirdek kadro mümkün olduğunca küçük, geniş kadro gerektiği kadar geniş.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Haftalık toplantıyı "her departmandan bir kişi" mantığıyla değil, "bu hafta kararın sahibi kim" mantığıyla kurun; gerisi notu okur.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c16">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></span><span class="ctag">Fikir 16</span><span class="ckicker">Kim</span></div>
+    <h3>"Sıfırdan kursak, kim olurdu?"</h3>
+    <p class="desc">Ekip büyüklüğünü konuşmanın en dürüst yolu tek bir soru: <b>bu ekibi bugün sıfırdan kursaydım, kimi dahil ederdim?</b> Soru rahatsız edicidir, çünkü cevabı genelde bellidir. Amaç kimseyi işinden etmek değil — bir kararın, bir toplantının, bir projenin kadrosunu yeniden çizmek. Bırakmak zordur: insanlar davet edilmemeyi değersizlik olarak okur. Bu yüzden değişiklik, kişiyle değil işin kendisiyle gerekçelendirilir.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Kadroyu işin bugünkü hâli belirler, geçmişte kimin davet edildiği değil.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Soruyu insanlara değil toplantılara sorun: "Bu toplantıyı sıfırdan kursak kim olurdu?" Cevap çoğu zaman listeyi yarıya indirir.</div></div>
+    </div>
+  </article>
+</section>
+
+<section class="part" id="part05">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">05</div>
+    <div class="part-label">Bölüm V — "Ne"</div>
+    <h2>Neyi yapmayacağız?</h2>
+    <p class="lead">Ankette "İş yükümüzü önceliklendiriyoruz; böylece yönetilebilir kalıyor" <b>3,41</b>, "Toplantılardan genellikle girdiğimden daha enerjik çıkarım" <b>3,03</b> geldi. Ekiplerin sorunu yapacak iş bulmak değil; hangisinden vazgeçeceğine karar vermek.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c17">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-filter"/></svg></span><span class="ctag">Fikir 17</span><span class="ckicker">Ne</span></div>
+    <h3>Önceliklendirme dört yerden tıkanır</h3>
+    <p class="desc">Birincisi <b>vizyon yokluğu</b>: neyin önemli olduğunu söyleyecek bir resim yoksa her şey önemli görünür. İkincisi <b>kapsamı küçük, kapasiteyi büyük görmek</b> — listeye giren her iş tahmin edilenden uzun sürer. Üçüncüsü <b>gizli rakip taahhütler</b>: Kegan ve Lahey'in anlattığı gibi, insanların kariyerine ya da görünürlüğüne bağlı projeler resmî önceliklerle sessizce çatışır. Dördüncüsü en yaygını: <b>konuşmayı ertelemek</b>. Önceliklendirme toplantısı hep haftaya kalır, ta ki birileri tükenene kadar.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Öncelik listesi uzadıkça öncelik olmaktan çıkar; liste değil, seçim yapın.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Bir işi listeden çıkarmadan yenisini eklemeyin. "Bunu yapıyoruz" cümlesinin bedeli, "şunu yapmıyoruz" cümlesidir.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c18">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></span><span class="ctag">Fikir 18</span><span class="ckicker">Ne</span></div>
+    <h3>Önce amaç kontrolü, sonra liste</h3>
+    <p class="desc">Her şey önemli görünüyorsa, sorun listede değil amacın bulanıklığındadır. Dört soru hızlı bir röntgen verir: <b>Ekip olarak neden varız? Kime hizmet ediyoruz? Üç yıl sonra başarı neye benzer? Şu an en önemli ne?</b> Kritik olan, cevapların önce <b>tek tek, sessizce</b> yazılması. Birlikte konuşulduğunda ilk cevap odaya hâkim olur; ayrı yazıldığında ekibin gerçekte ne kadar hizada olduğu ortaya çıkar — genelde sanıldığından az.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Hizasızlığı görmenin en ucuz yolu: aynı soruya herkesin ayrı ayrı yazdığı cevaplar.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Bu dört soru aşağıdaki atölyenin ilk egzersizi. Toplantıya cevaplarınızı yazmış gelin.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c19">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-x"/></svg></span><span class="ctag">Fikir 19</span><span class="ckicker">Ne</span></div>
+    <h3>Listeyi kesmek: 39'dan 6'ya</h3>
+    <p class="desc">Pope'un anlattığı bir dönüşümde liderlik ekibi yıla <b>39 stratejik öncelikle</b> giriyor. CEO listeyi beş kritere vurarak <b>altıya</b> indiriyor: amaca ve değerlere bağlı mı; 18 ay içinde finansal etki yaratıyor mu; çapraz ekip işi gerektiriyor mu; organizasyonda görünür mü; şirketin olabileceği şeyi simgeliyor mu. Kalan altı madde ekibi hizaya sokuyor — çünkü artık liste değil, seçim.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Kriter olmadan kesilen liste pazarlığa döner; kriterle kesilen liste karara.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> 2027 hedeflerini bu beş kriterden geçirin. Hiçbirini karşılamayan madde, hedef değil alışkanlıktır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c20">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-chart"/></svg></span><span class="ctag">Fikir 20</span><span class="ckicker">Ne</span></div>
+    <h3>Etki/efor değil: netlik ve güven</h3>
+    <p class="desc">Herkesin bildiği etki/efor matrisi her şeyi sağ üst köşeye toplar ve tartışmayı bitirmez. Koç Daniel Vacassin'in matrisi iki farklı şeyi sorar: bu hedef bizim için ne kadar <b>net</b>, ve onu başarma konusunda ne kadar <b>güvendeyiz</b>? Netlik düşükse sorun bilgi ve tanımdadır; güven düşükse sorun kapasite, yetkinlik ya da bağımlılıklardadır — ikisi tamamen farklı çözümler ister. Puanlama <b>anonim</b> yapıldığında en yüksek sesli kişi gündemi belirlemez.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> "Zor" demek yetmez. Net mi değil, yoksa yapabileceğimize inanmıyor muyuz?</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Aşağıdaki ikinci egzersiz bu matris. Hedeflerimizi önce tek tek, anonim puanlayacağız.</div></div>
+    </div>
+  </article>
+</section>
+
+<section class="part" id="atolye">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">06</div>
+    <div class="part-label">Bölüm VI — Atölye</div>
+    <h2>Toplantıda yapacaklarımız</h2>
+    <p class="lead">Bu iki egzersiz okumak için değil, odada yapmak için. Sayfayı yazdırabilir ya da cevaplarınızı kendi notunuza yazıp gelebilirsiniz. Her ikisinde de kural aynı: <b>önce tek başına, sonra birlikte</b>.</p>
+  </div>
+
+  <div class="wk reveal">
+    <h4>Egzersiz A — Beş amaç sorusu</h4>
+    <p class="how">Süre: 10 dakika sessiz yazma + 30 dakika paylaşım. Kimse ilk cevabı duymadan yazmalı.</p>
+    <ol>
+      <li>Bu şirkete başta neden katıldın, ve neden kalmayı seçiyorsun?<div class="ruled"></div></li>
+      <li>Bu ekibin geçmişinde, kaybetmemeyi göze alamayacağımız kadar temel olan şey ne?<div class="ruled"></div></li>
+      <li>Bu ekip yarın dağılsa — işin aynı kalsa, sadece yöneticinle birebir çalışsan — ne kaybolurdu?<div class="ruled"></div></li>
+      <li>Bir ekip olarak birlikte, şirketin ve yarının dünyasının ihtiyaç duyduğu neyi benzersiz biçimde yapabiliriz?<div class="ruled"></div></li>
+      <li>Bir ekip olarak neyle tanınmak istiyoruz?<div class="ruled"></div></li>
+    </ol>
+  </div>
+
+  <div class="wk reveal">
+    <h4>Egzersiz B — Netlik / güven matrisi</h4>
+    <p class="how">Süre: 15 dakika anonim puanlama + 45 dakika tartışma. Her hedefi iki eksende 1–5 puanlayın, sonra bulunduğu bölgenin sorularını konuşun.</p>
+    <div class="wk-grid">
+      <div class="wk-q">
+        <div class="lab">Yüksek netlik · Yüksek güven</div>
+        <div class="h">Yürüyün</div>
+        <ul><li>Ne yapılacağı net, yapabileceğimize de inanıyoruz.</li><li>Tek soru: kim sahipleniyor ve ilk adım ne?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+      <div class="wk-q">
+        <div class="lab">Düşük netlik · Yüksek güven</div>
+        <div class="h">Önce tanımlayın</div>
+        <ul><li>Tam olarak neyi bilmiyoruz? Netliği kim verebilir?</li><li>Başarı neye benziyor; standardı nereden biliyoruz?</li><li>Mutlak netlik mi bekliyoruz, yoksa elimizdekiyle başlayıp düzeltebilir miyiz?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+      <div class="wk-q">
+        <div class="lab">Yüksek netlik · Düşük güven</div>
+        <div class="h">Kapasiteyi konuşun</div>
+        <ul><li>Bizi en çok endişelendiren ne — zaman, yetkinlik, bağımlılık?</li><li>Tam güven için hangi somut değişiklik gerekir?</li><li>Risk iştahımızı yeniden mi değerlendirmeliyiz?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+      <div class="wk-q">
+        <div class="lab">Düşük netlik · Düşük güven</div>
+        <div class="h">Durun</div>
+        <ul><li>Bu hedef bu yıl gerçekten listede mi olmalı?</li><li>Hangi başka ekip ya da kişiye bağlıyız, onlar bunu biliyor mu?</li><li>Bunu başarmak için gereken zaman ve kaynağın ortak tahmini ne?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="part" id="read">
