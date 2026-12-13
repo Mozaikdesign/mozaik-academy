@@ -22,44 +22,20 @@
 <style>
 .jumplink{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:600;color:var(--kraken-purple);text-decoration:none;}
 .jumplink:hover{text-decoration:underline;}
-.tc-legend{margin-top:22px;font-size:13px;color:var(--cool-gray);background:var(--d-box);border-radius:12px;padding:12px 16px;line-height:1.5;}
-.tc-private{margin-top:10px;font-size:12.5px;color:var(--cool-gray);display:flex;gap:8px;align-items:center;}
-.tc-private svg{width:15px;height:15px;color:var(--kraken-purple);flex:0 0 auto;}
-.tc-area{margin-top:26px;background:#fff;border:1px solid var(--border-gray);border-radius:18px;overflow:hidden;}
-.tc-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--kraken-purple-subtle);}
-.tc-head h3{margin:0;font-family:var(--font-brand);font-size:18px;letter-spacing:-.3px;color:var(--kraken-purple-deep);}
-.tc-head .sub{margin-left:auto;font-size:13px;font-weight:700;color:var(--kraken-purple-deep);white-space:nowrap;}
-.tc-row{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 20px;border-top:1px solid var(--border-gray);}
-.tc-row .n{font-size:12px;font-weight:700;color:var(--silver-blue);}
-.tc-row .q{font-size:14.5px;line-height:1.45;color:var(--near-black);}
-.tc-opts{display:flex;gap:6px;}
-.tc-opts button{width:38px;height:38px;border-radius:10px;border:1px solid var(--border-gray);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--cool-gray);cursor:pointer;transition:all .15s;}
-.tc-opts button:hover{border-color:var(--kraken-purple);color:var(--kraken-purple);}
-.tc-opts button[aria-pressed="true"]{background:var(--kraken-purple);border-color:var(--kraken-purple);color:#fff;}
-@media(max-width:720px){.tc-row{grid-template-columns:28px 1fr;}.tc-opts{grid-column:2;}.tc-opts button{width:44px;height:40px;}}
-.tc-result{margin-top:30px;background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:24px;}
-.tc-result h3{margin:0 0 4px;font-family:var(--font-brand);font-size:20px;letter-spacing:-.3px;}
-.tc-prog{font-size:13px;color:var(--cool-gray);}
-.tc-bars{display:grid;gap:12px;margin-top:18px;}
-.tc-bar{display:grid;grid-template-columns:120px 1fr 84px;gap:12px;align-items:center;font-size:13.5px;}
-.tc-bar .lab{font-weight:600;color:var(--near-black);}
-.tc-bar .track{height:12px;border-radius:99px;background:var(--d-box);overflow:hidden;}
-.tc-bar .fill{display:block;height:100%;width:0;border-radius:99px;background:var(--kraken-purple);transition:width .4s;}
-.tc-bar .val{text-align:right;font-weight:700;color:var(--kraken-purple-deep);font-variant-numeric:tabular-nums;}
-.tc-bar.total .fill{background:var(--kraken-purple-deep);}
-.tc-bar.low .fill{background:var(--d-bad);}
-.tc-verdict{margin-top:20px;border-radius:14px;padding:16px 18px;background:var(--d-box);font-size:14.5px;line-height:1.55;color:var(--cool-gray);}
-.tc-verdict.on{background:var(--kraken-purple);color:#fff;}
-.tc-verdict.on b{color:#fff;}
-.tc-verdict .w{display:block;margin-top:8px;font-size:13.5px;opacity:.92;}
-.tc-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;}
-@media(max-width:720px){.tc-bands{grid-template-columns:1fr;}}
-.tc-band{border:1px solid var(--border-gray);border-radius:14px;padding:14px 16px;background:#fff;transition:all .2s;}
-.tc-band .r{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--kraken-purple);}
-.tc-band .h{font-weight:700;font-size:15px;margin:4px 0 6px;color:var(--near-black);}
-.tc-band p{font-size:13.5px;line-height:1.5;color:var(--cool-gray);margin:0;}
-.tc-band.on{border-color:var(--kraken-purple);box-shadow:0 0 0 2px var(--kraken-purple-subtle);}
-.tc-reset{margin-top:16px;font:inherit;font-size:13px;font-weight:600;color:var(--cool-gray);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;}
+.wk{margin-top:26px;background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:22px 24px;}
+.wk h4{margin:0 0 6px;font-family:var(--font-brand);font-size:17px;letter-spacing:-.2px;color:var(--near-black);}
+.wk .how{font-size:13px;color:var(--cool-gray);margin:0 0 16px;}
+.wk ol{margin:0;padding-left:20px;}
+.wk ol li{font-size:14.5px;line-height:1.5;color:var(--near-black);margin-bottom:14px;}
+.wk .ruled{border-bottom:1px dashed var(--border-gray);height:30px;}
+.wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px;}
+@media(max-width:720px){.wk-grid{grid-template-columns:1fr;}}
+.wk-q{border:1px solid var(--border-gray);border-radius:14px;padding:14px 16px;background:var(--bg-2);}
+.wk-q .lab{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--kraken-purple);}
+.wk-q .h{font-weight:700;font-size:15px;margin:4px 0 8px;color:var(--near-black);}
+.wk-q ul{margin:0 0 10px;padding-left:18px;}
+.wk-q li{font-size:13.5px;line-height:1.5;color:var(--cool-gray);margin-bottom:4px;}
+@media print{nav.top,.mobile-menu,.progress,.cta,footer.foot,#gate,.userchip,.jumplink{display:none!important;}.wk,.wk-q{break-inside:avoid;}}
 .dl-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;}
 .dl{flex:1 1 320px;display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:#fff;border:1px solid var(--border-gray);border-radius:16px;padding:18px 20px;transition:border-color .2s,box-shadow .2s;}
 .dl:hover{border-color:var(--kraken-purple);box-shadow:0 10px 30px rgba(40,30,90,.10);text-decoration:none;}
@@ -145,6 +121,9 @@
       <a href="#c10">Inner game</a>
       <a href="#c11">Outer game</a>
       <a href="#c12">Wellbeing</a>
+      <a href="#part04">The who</a>
+      <a href="#part05">The what</a>
+      <a href="#atolye">Workshop</a>
             <a href="results/index.html">Our results</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -165,6 +144,9 @@
   <a href="#c10">Inner game</a>
   <a href="#c11">Outer game</a>
   <a href="#c12">Wellbeing</a>
+  <a href="#part04">The who</a>
+  <a href="#part05">The what</a>
+  <a href="#atolye">Workshop</a>
     <a href="results/index.html">Our results</a>
 </div>
 
@@ -173,7 +155,8 @@
   <h1>A group of busy people isn't a team. <em>A team is a choice.</em></h1>
     <p class="sub">Twelve ideas from Nick Pope’s <i>Are You a Team or a Meeting?</i>, redrawn for the Mozaik team — why teams don’t form by themselves, the five mindsets of high-performing teams, and the four areas every team has to look after.</p>
   <div class="hero-meta">
-    <div class="stat"><div class="v count" style="color:var(--kraken-purple)">12</div><div class="l">Ideas</div></div>
+        <div class="stat"><div class="v count" style="color:var(--kraken-purple)">20</div><div class="l">Ideas</div></div>
+    <div class="stat"><div class="v count">2</div><div class="l">Workshop exercises</div></div>
     <div class="stat"><div class="v count">5</div><div class="l">Team mindsets</div></div>
     </div>
     <a class="jumplink" href="results/index.html">The whole company answered this in November 2026 — see the results</a>
@@ -364,6 +347,156 @@
       <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> After a big project install or the year-end rush, plan the recovery as carefully as the delivery.</div></div>
     </div>
   </article>
+</section>
+
+<section class="part" id="part04">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">04</div>
+    <div class="part-label">Part IV — The "who"</div>
+    <h2>Who is in the room?</h2>
+    <p class="lead">In the November survey only one statement out of thirty fell below 3.0: "Decisions aren't held up by too many people needing to be involved" — <b>2.76</b>. Next to it, "The team has the right number of people for what it needs to achieve" — <b>3.38</b>. This part is the mechanics behind those two numbers.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c13">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Concept 13</span><span class="ckicker">The who</span></div>
+    <h3>The arithmetic of relationships is brutal</h3>
+    <p class="desc">Each new person added to a team doesn't add one person; they add <b>a pile of new relationships</b>. Three people have three pairs to keep aligned; six have 15, nine have 36, twelve have 66, fourteen have 91. Even when the work itself stays the same, the cost of keeping everyone in step grows far faster than the headcount. That's why the research lands on such a narrow range: on complex, interdependent work, <b>teams of three to eight</b> consistently outperform teams of nine or more.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> The answer to "what harm does one more person do?" is never "one person".</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> 3 people → 3 relationships · 6 → 15 · 9 → 36 · 12 → 66 · 14 → 91. How many of our standing meetings sit above nine?</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c14">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></span><span class="ctag">Concept 14</span><span class="ckicker">The who</span></div>
+    <h3>In a crowd, everyone pulls a little less</h3>
+    <p class="desc">In 1913 the French engineer Max Ringelmann measured people pulling a rope: as the group grew, <b>the force each person exerted fell</b>. It isn't bad faith, it's human — in a crowd responsibility spreads out and nobody quite owns the result. Social psychology calls it social loafing, and the same mechanism explains why nobody steps in when a large group watches something go wrong. It is also why big meetings go quiet and decisions slide to "next time".</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Silence isn't agreement. Usually it's responsibility that has been spread too thin.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Name one decider for every recurring decision, and say out loud who doesn't need to be in the room. Being informed is not the same as attending.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c15">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-target"/></svg></span><span class="ctag">Concept 15</span><span class="ckicker">The who</span></div>
+    <h3>Not a team — a squad</h3>
+    <p class="desc">Shrinking a team feels like shutting people out, so most leaders tolerate the bloat instead. Sport and software borrowed a better word: <b>squad</b>. A core group carries the work; the wider squad is consulted, briefed and called in when the task needs them. As performance coach Owen Eastwood puts it in <i>Belonging</i>, belonging doesn't come from everyone playing every game — it comes from everyone knowing they have earned their place there.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Core squad as small as possible, wider squad as large as necessary.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Build the weekly meeting around "who owns this week's decision", not "one person from each department". Everyone else reads the note.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c16">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></span><span class="ctag">Concept 16</span><span class="ckicker">The who</span></div>
+    <h3>"If we built it from scratch, who would be in it?"</h3>
+    <p class="desc">The most honest way into a conversation about size is one question: <b>if I were building this team today, from scratch, who would I include?</b> It's uncomfortable, because the answer is usually obvious. The point isn't anyone's job — it's redrawing the membership of a decision, a meeting, a project. Letting go is hard: people read not being invited as not being valued. Which is exactly why the change is justified by the work, never by the person.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Membership follows what the work needs now, not who was invited last year.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Ask it of meetings rather than people: "if we built this meeting from scratch, who would be in it?" The answer usually halves the list.</div></div>
+    </div>
+  </article>
+</section>
+
+<section class="part" id="part05">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">05</div>
+    <div class="part-label">Part V — The "what"</div>
+    <h2>What are we not going to do?</h2>
+    <p class="lead">The survey put "We prioritise our workload so that it stays manageable" at <b>3.41</b> and "I usually leave meetings with more energy than I came in with" at <b>3.03</b>. The problem is never finding work to do. It's deciding what to drop.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c17">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-filter"/></svg></span><span class="ctag">Concept 17</span><span class="ckicker">The what</span></div>
+    <h3>Prioritisation jams in four places</h3>
+    <p class="desc">First, <b>no vision</b>: with no picture of what matters, everything looks like it matters. Second, <b>underestimating scope while overestimating capacity</b> — every item on the list takes longer than the room assumed. Third, <b>hidden competing commitments</b>: as Kegan and Lahey describe, projects tied to someone's visibility or career quietly fight the official priorities. Fourth, and most common, <b>avoiding the conversation</b> — the prioritisation session keeps slipping a week, until somebody burns out.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> The longer the list of priorities, the less any of them is one. Make a choice, not a list.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Nothing joins the list until something leaves it. The price of "we're doing this" is "we're not doing that".</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c18">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></span><span class="ctag">Concept 18</span><span class="ckicker">The what</span></div>
+    <h3>Check the purpose before you cut the list</h3>
+    <p class="desc">If everything looks important, the fault is rarely in the list — it's in a blurred purpose. Four questions give you a quick X-ray: <b>why do we exist as a team? who do we serve? what would success look like in three years? what matters most right now?</b> The crucial part is that people answer <b>alone and in silence first</b>. Discussed live, the first answer dominates the room; written separately, you find out how aligned the team actually is — usually less than assumed.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> The cheapest way to see misalignment is the same question answered separately by everyone.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> These four questions are the first exercise in the workshop below. Come with your answers already written.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c19">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-x"/></svg></span><span class="ctag">Concept 19</span><span class="ckicker">The what</span></div>
+    <h3>Cutting the list: 39 down to 6</h3>
+    <p class="desc">In one turnaround Pope describes, the leadership team entered the year with <b>39 strategic priorities</b>. The CEO cut them to <b>six</b> against five criteria: does it connect to our purpose and values; does it deliver financial impact within 18 months; does it require cross-functional effort; is it highly visible across the organisation; does it symbolise what the company could become. The six that survived aligned the team — because they were a choice rather than a list.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> A list cut without criteria turns into a negotiation. Cut with criteria, it turns into a decision.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Run the 2027 objectives through those five criteria. Anything that meets none of them is a habit, not an objective.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c20">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-chart"/></svg></span><span class="ctag">Concept 20</span><span class="ckicker">The what</span></div>
+    <h3>Not impact/effort — clarity and confidence</h3>
+    <p class="desc">The familiar impact/effort matrix pushes everything into the top-right corner and settles nothing. Coach Daniel Vacassin's version asks two different questions: how <b>clear</b> is this objective to us, and how <b>confident</b> are we that we can achieve it? Low clarity is a problem of information and definition; low confidence is a problem of capacity, capability or dependencies — and the two need completely different fixes. Score it <b>anonymously</b> and the loudest voice stops setting the agenda.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> "Hard" isn't an answer. Is it unclear, or do we not believe we can do it?</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> The second exercise below is this matrix. We'll score our own objectives individually and anonymously first.</div></div>
+    </div>
+  </article>
+</section>
+
+<section class="part" id="atolye">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">06</div>
+    <div class="part-label">Part VI — Workshop</div>
+    <h2>What we'll do in the room</h2>
+    <p class="lead">These two exercises are for doing, not reading. Print the page or bring your answers written in your own notes. The rule is the same for both: <b>alone first, together second</b>.</p>
+  </div>
+
+  <div class="wk reveal">
+    <h4>Exercise A — The five purpose questions</h4>
+    <p class="how">Timing: 10 minutes of silent writing, 30 minutes of sharing. Nobody writes after hearing someone else's answer.</p>
+    <ol>
+      <li>Why did you initially choose to join this company, and why do you choose to stay?<div class="ruled"></div></li>
+      <li>What is it about this team's history that is so fundamental we can't afford to lose it?<div class="ruled"></div></li>
+      <li>If this team were disbanded tomorrow — same job, just working one-to-one with your manager — what would be missed?<div class="ruled"></div></li>
+      <li>What can we uniquely do together that both the company and the world of tomorrow needs?<div class="ruled"></div></li>
+      <li>What do we want to be known for as a team?<div class="ruled"></div></li>
+    </ol>
+  </div>
+
+  <div class="wk reveal">
+    <h4>Exercise B — The clarity / confidence matrix</h4>
+    <p class="how">Timing: 15 minutes of anonymous scoring, 45 minutes of discussion. Score each objective 1–5 on both axes, then work through the questions for the quadrant it lands in.</p>
+    <div class="wk-grid">
+      <div class="wk-q">
+        <div class="lab">High clarity · High confidence</div>
+        <div class="h">Go</div>
+        <ul><li>We know what to do and we believe we can do it.</li><li>Only question left: who owns it, and what's the first step?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+      <div class="wk-q">
+        <div class="lab">Low clarity · High confidence</div>
+        <div class="h">Define it first</div>
+        <ul><li>What exactly are we unclear about? Who can give us that clarity?</li><li>What does success look like, and how do we know the standard?</li><li>Are we waiting for absolute clarity, or can we start and adjust?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+      <div class="wk-q">
+        <div class="lab">High clarity · Low confidence</div>
+        <div class="h">Talk about capacity</div>
+        <ul><li>What worries us most — time, capability, dependencies?</li><li>What specific change would make us fully confident?</li><li>Should we reassess our risk appetite here?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+      <div class="wk-q">
+        <div class="lab">Low clarity · Low confidence</div>
+        <div class="h">Stop</div>
+        <ul><li>Should this objective be on the list at all this year?</li><li>Which other team or person are we relying on, and do they know it?</li><li>What's our collective estimate of the time and resource it needs?</li></ul>
+        <div class="ruled"></div><div class="ruled"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="part" id="read">
