@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kader Belirleyen 15 — Mozaik Academy</title>
+<meta name="description" content="On beş klasik mülakat sorusu — her birinin ardındaki gerçek soru, bir taktik ve bir Mozaik örneği. James Reed'in Why You? kitabından.">
+<script>
+(function(){
+  try{
+    var CUR='tr';
+    var saved=localStorage.getItem('mozaik_lang');
+    if(saved && saved!==CUR && location.search.indexOf('l=1')<0){
+      location.replace((CUR==='en'?'tr.html':'index.html')+'?l=1');
+    }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../shared/course.css">
+<link rel="stylesheet" href="../shared/academy.css">
+<script>window.MOZAIK = {
+  "lang": "tr",
+  "page": "course",
+  "id": "fateful-15",
+  "tour": [
+    { "n": "Mülakat Eğitimi", "t": "Hoş geldin, {name} 👋",
+      "b": "On beş klasik mülakat sorusu — her birinin gerçekte ne sorduğu, nasıl iyi yanıtlanacağı ve bir Mozaik mülakatında her iki tarafta nasıl göründüğü. Yaklaşık 25 dakika." },
+    { "n": "Adım 1 / 2", "t": "Herhangi bir soruya atla",
+      "b": "Üstteki menüyü kullan. Telefonda on beşin tamamı için ☰ simgesine dokun." },
+    { "n": "Adım 2 / 2", "t": "Bitirince tamamlandı olarak işaretle",
+      "b": "Sayfanın altında bir “Tamamlandı olarak işaretle” düğmesi var." }
+  ]
+};</script>
+<style>
+  .qside{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:2px 0 4px; }
+  .qside .b{ border:1px solid var(--border-gray); border-radius:12px; padding:13px 15px; background:#fff; }
+  .qside .k{ font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--kraken-purple); margin-bottom:5px; }
+  .qside .v{ font-size:14.5px; color:#101114; line-height:1.5; }
+  .qside .real .k{ color:var(--cool-gray); }
+  @media(max-width:620px){ .qside{ grid-template-columns:1fr; } }
+</style>
+<script src="../shared/academy.js" defer></script>
+</head>
+<body>
+<div id="gate"><div class="card" id="gateCard"></div></div>
+<div class="progress" id="progress"></div>
+
+<svg class="iconsheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="_ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></g>
+    <linearGradient id="fireGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dc2626"/><stop offset="0.55" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+  </defs>
+  <symbol id="ic-person" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="6.5" r="3.3"/><path d="M5.8 21.5c0-5.4 2.3-9 6.2-9s6.2 3.6 6.2 9z"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V20l-4-2.5v-4z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L12 17l-5.4 2.7 1.2-6.1L3.3 9.4l6.1-.8z"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 20a6 6 0 0 0-3.5-5.5"/></symbol>
+  <symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z"/></symbol>
+  <symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7 11M17 6h3v1.5A3.5 3.5 0 0 1 17 11M9.5 19h5M10 14.5l-.5 4.5h5l-.5-4.5"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.7-9.2-9.1A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 9.2 4.6C19 15.3 12 20 12 20z"/></symbol>
+  <symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3.8 5 5.2 5 9.2a5 5 0 0 1-10 0c0-1.8.8-3 1.8-4 .2 1.8 1.2 2.6 2.2 2.6-.4-2.8-1.2-5-1.2-7.8z"/></symbol>
+  <symbol id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 21h10M6 7l-3 6h6zM18 7l-3 6h6zM4.5 7h15"/><circle cx="12" cy="5" r="1.3"/></symbol>
+  <symbol id="ic-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></symbol>
+</svg>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <a class="backlink" href="../index.html">← Academy</a>
+    <a class="langswitch navlang" href="index.html" data-setlang="en">English</a>
+    <div class="spacer"></div>
+    <div class="toc" id="toc">
+      <a href="#c1">1 · Sen</a>
+      <a href="#c2">2 · Neden biz</a>
+      <a href="#c3">3 · Güçlü yön</a>
+      <a href="#c4">4 · Zayıf yön</a>
+      <a href="#c5">5 · Katkı</a>
+      <a href="#c6">6 · Yönetim</a>
+      <a href="#c7">7 · Beş yıl</a>
+      <a href="#c8">8 · Yaklaşım</a>
+      <a href="#c9">9 · Başarı</a>
+      <a href="#c10">10 · Son iş</a>
+      <a href="#c11">11 · Ekip</a>
+      <a href="#c12">12 · Arkadaşlar</a>
+      <a href="#c13">13 · Baskı</a>
+      <a href="#c14">14 · Para</a>
+      <a href="#c15">15 · Yaratıcılık</a>
+      <a href="#c16">16 · Rol</a>
+      <a href="#c17">17 · Nereden duydun</a>
+      <a href="#c18">18 · Neden biz</a>
+      <a href="#c19">19 · Motivasyon</a>
+      <a href="#c20">20 · Karşı teklif</a>
+      <a href="#c21">21 · Ulaşım</a>
+      <a href="#c22">22 · Uzun vade</a>
+      <a href="#c23">23 · Üç firma</a>
+      <a href="#c24">24 · Başka nereler</a>
+      <a href="#c25">25 · İş değişikliği</a>
+      <a href="#c26">26 · Hayal</a>
+      <a href="#c27">27 · Ortam</a>
+      <a href="#c28">28 · Neden ayrılık</a>
+      <a href="#c29">29 · CV boşlukları</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#c1">1 · Bana kendinden bahset</a>
+  <a href="#c2">2 · Neden bu iş?</a>
+  <a href="#c3">3 · Güçlü yönlerin</a>
+  <a href="#c4">4 · Zayıf yönlerin</a>
+  <a href="#c5">5 · Ne katacağın</a>
+  <a href="#c6">6 · Yönetim tarzı</a>
+  <a href="#c7">7 · Beş yıl</a>
+  <a href="#c8">8 · İşe yaklaşım</a>
+  <a href="#c9">9 · Başarın</a>
+  <a href="#c10">10 · Son işin</a>
+  <a href="#c11">11 · Ekipte bir an</a>
+  <a href="#c12">12 · Arkadaşlar ne der</a>
+  <a href="#c13">13 · Stres &amp; başarısızlık</a>
+  <a href="#c14">14 · Para</a>
+  <a href="#c15">15 · Yaratıcılık</a>
+  <a href="#c16">16 · Başvurduğun işi anlat</a>
+  <a href="#c17">17 · Nereden duydun</a>
+  <a href="#c18">18 · Neden bu şirket</a>
+  <a href="#c19">19 · Seni ne motive eder</a>
+  <a href="#c20">20 · Karşı teklif</a>
+  <a href="#c21">21 · Ulaşım</a>
+  <a href="#c22">22 · Uzun vadeli plan</a>
+  <a href="#c23">23 · Üç şirket</a>
+  <a href="#c24">24 · Başka nereye başvurdun</a>
+  <a href="#c25">25 · Sık iş değiştirme</a>
+  <a href="#c26">26 · Hayalindeki iş</a>
+  <a href="#c27">27 · İdeal ortam</a>
+  <a href="#c28">28 · Neden ayrılıyorsun</a>
+  <a href="#c29">29 · CV boşlukları</a>
+</div>
+
+<header class="hero">
+  <span class="eyebrow"><span class="dot"></span><span class="micro" style="color:var(--kraken-purple)">Ekip Eğitimi · Mülakatlar</span></span>
+  <h1>Mülakatların çoğunu bir avuç soru belirler. <em>İşte her birinin gerçekte ne sorduğu.</em></h1>
+  <p class="sub">"Kader Belirleyen 15" klasik sorular ve Kariyer Hedefi soruları — en çok karşılaşacağın ve mülakatçıların en sert değerlendirdiği sorular. Her soru için: ardındaki gerçek soru, tek cümlelik bir taktik ve bir Mozaik mülakatında her iki taraf için nasıl işlediği. İster aday ol ister işe alan taraf, işine yarar.</p>
+  <div class="hero-meta">
+    <div class="stat"><div class="v count" style="color:var(--kraken-purple)">29</div><div class="l">Soru</div></div>
+    <div class="stat"><div class="v count">4</div><div class="l">Bölüm: Sen · Nasıl çalışırsın · Baskı altında · Kariyer hedefleri</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">Taraf: aday &amp; mülakatçı</div></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= PART I — WHO YOU ARE ================= -->
+<section class="part" id="part1">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">01</div>
+    <div class="part-label">Bölüm I — Sen kimsin</div>
+    <h2>Seninle ilgili sorular</h2>
+    <p class="lead">Açılış soruları hep aynı şeyi ölçer: <b>kendini tanıyor musun ve bizim sorunumuzu anlıyor musun?</b> Tuzak, genel olarak kim olduğunu anlatmaktır. Kazanç, <i>bu işe göre</i> kim olduğunu anlatmaktır.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c1">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-person"/></svg></span><span class="ctag">Soru 01</span><span class="ckicker">Sen kimsin</span></div>
+    <h3>Bana kendinden bahset</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Sen kimsin; neyin önemli olduğunu seçip zamanında susabiliyor musun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">60 saniyelik bir yapıyı prova et ve izin istemeden sun.</div></div>
+    </div>
+    <p class="desc">Açık uçlu gibi durur ama değildir. Her şeyden çok özgüveni ve hazırlığı ölçer. <b>Kısa, prova edilmiş bir yapın olsun — bir ilerleme hikâyesi anlatan ve bu işin başladığı yerde biten birkaç cümle.</b> "Kişisel mi mesleki mi?" diye sorarak başlama, dağılma ve "...yeterli mi?" diye bitirme — bittiğini belli etmek için mülakatçının kelimelerini yansıt.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> İçeri 60 saniyelik bir versiyonla gir; isterlerse daha uzunu hazır olsun.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Mülakatçı olarak bu, soğukkanlılık okumandır — burada dağılan aday, müşteri önünde de dağılır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c2">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></span><span class="ctag">Soru 02</span><span class="ckicker">Sen kimsin</span></div>
+    <h3>Neden bu iş — planlarına nasıl uyuyor?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bu işi gerçekten kabul edip kalacak ve önemseyecek misin — yoksa bir basamak taşı mı?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Geçmişinden bu role, oradan da gittiğin yöne doğru noktaları birleştir.</div></div>
+    </div>
+    <p class="desc">Mülakatçılar altı ayda ayrılacak birini işe almaktan korkar. <b>Mantıklı bir çizgi göster: yaptıkların doğal olarak bu role, bu rol de doğal olarak gitmek istediğin yere götürür.</b> "Yeni bir meydan okuma arıyorum" değil, şirkete ve o işe özel atıfta bulun.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> İşi, rastgele bir başvuru değil, hikâyendeki bariz bir sonraki adım gibi göster.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Güçlü yanıtlar işimizden söz eder — görülmüş bir showroom, bir proje, marka — sadece "satışta bir rol" değil.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c3">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-zap"/></svg></span><span class="ctag">Soru 03</span><span class="ckicker">Sen kimsin</span></div>
+    <h3>En güçlü yönlerin neler?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Kendini gerçekten tanıyor musun ve bizim sorunumuzun ne olduğunu biliyor musun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">İş tanımını aklında tutarak yanıtla. Sıfatlarda cimri, somut verilerde cömert ol.</div></div>
+    </div>
+    <p class="desc">Çoğu kişi tozlu bir sıfat listesini sıralar — "çalışkan, güvenilir." <b>Sıfatlar işverenin sorununu çözmez; kanıt çözer.</b> Bu işin gereklerine oturan güçlü yönleri seç, onları kullandığın bağlamı söyle ve tarih, sayı ve mümkünse fark eden bir başkasıyla somut bir sonuç ver.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Burada önemli olan ve gerçek bir örnekle desteklenen tek bir güçlü yön, üç sıfatı yener.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> "Trendleri okurum" pek bir şey ifade etmez; "daha sıcak kaplamalara geçişi fark ettim ve bu showroom'umun kapanış oranını yükseltti" çok şey ifade eder.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c4">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-filter"/></svg></span><span class="ctag">Soru 04</span><span class="ckicker">Sen kimsin</span></div>
+    <h3>En zayıf yönlerin neler?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Kendinin farkında ve dürüst müsün — yoksa prova edilmiş bir kaçamak mı vereceksin?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Gerçek bir tane söyle, sonra üzerinde çalıştığının kanıtını göster.</div></div>
+    </div>
+    <p class="desc">Ezbere "mükemmeliyetçiyim" yanıtı anında fark edilir ve aleyhine işler. <b>Rol için ölümcül olmayan gerçek bir zayıflık seç ve bunu, onunla ilgili aktif olarak yaptığın şeyle birlikte sun.</b> Buradaki dürüstlük olgunluk olarak okunur; hiç zayıflığın yokmuş gibi yapmak ya sahtekârlık ya da farkındasızlık olarak okunur.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Gerçek bir zayıflık + görünür bir çözüm, sahte bir zayıflığı her zaman yener.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Mülakatçı olarak öz farkındalığı dinle — bir açığını söyleyebilen temsilci, hatayı saklamak yerine yardım isteyecek olandır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c5">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></span><span class="ctag">Soru 05</span><span class="ckicker">Sen kimsin</span></div>
+    <h3>Becerilerin ve fikirlerin bize ne katacak?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Zaten sahip olmadığımız neyi elde ederiz?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Fikirleri gerçekten hayata geçirdiğin şeyler olarak sun — uygulama, fikir kadar önemlidir.</div></div>
+    </div>
+    <p class="desc">Fikirler ucuzdur ve kolayca kopyalanır; <b>değerli olan, kendin hayata geçirdiğin fikirlerdir.</b> Cömert ve istekli ol, fikirlerini firmanın gerçek sorun ve fırsatlarına bağla ve sadece bir şey düşünmediğin, onu hayata geçirdiğin örneklere yaslan.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> "Şunu yapardım" ifadesi, "şunu yaptım ve neyi değiştirdi" ifadesinden daha zayıftır.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Bir köşeyi yeniden düzenleyip satışların hareketlendiğini gören biri, test edilmemiş fikirlerle dolu bir slaytı olan birinden daha güvenilirdir.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PART II — HOW YOU WORK ================= -->
+<section class="part" id="part2">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">02</div>
+    <div class="part-label">Bölüm II — Nasıl çalışırsın</div>
+    <h2>Nasıl çalıştığınla ilgili sorular</h2>
+    <p class="lead">Bu orta grup aslında mülakatçının şunu sormasıdır: <b>"uyum sağlar mısın ve seni yönetmekten memnun olur muyum?"</b> Seni o rolde ve ekipte hayal ediyorlar. Her birini görüş değil, kanıt olarak yanıtla.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c6">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Soru 06</span><span class="ckicker">Nasıl çalışırsın</span></div>
+    <h3>Tercih ettiğin yönetim tarzı nedir?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Seninle ben anlaşabilecek miyiz?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Hiç kimse kusursuz olmasa da, her zaman isteyeceğin patron — ve ast — olmayı hedefle.</div></div>
+    </div>
+    <p class="desc">Mülakatçı çoğu zaman gelecekteki patronundur ve tarzı senin için değişmez. <b>Bir iş yerinin hiyerarşik olduğuna saygı duyarken kendi başına çalışabildiğini göster</b> — yönlendirmeyi iyi alırsın, haberi zarifçe verir ve alırsın. Nasıl yönetilmen gerektiğine dair on tane kesin talep sıralama; beğen ya da beğenme, patron patrondur.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Uzun bir koşul listesi değil, az bakım gerektiren ve yüksek güven veren biri olduğunu belli et.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Departman başına küçük ekiplerle istediğimiz yanıt "bir kez brifing ver ve bırak koşayım" — "beni yakından yönet" değil.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c7">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-route"/></svg></span><span class="ctag">Soru 07</span><span class="ckicker">Nasıl çalışırsın</span></div>
+    <h3>Kendini beş yıl sonra nerede görüyorsun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bu rol senin yolunda mı, yoksa sadece gelip geçiyor musun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Hırsını bu işin etrafından değil, içinden geçir.</div></div>
+    </div>
+    <p class="desc">Kristal küreni sınamıyorlar; bağlılığını ve gerçekçiliğini sınıyorlar. <b>Şirketi bekleme odası gibi kullanan bir plan yerine, bu rolden geçen bir büyümeyi tarif et — önce onda ustalaş, sonra ondan büyü.</b> Hırs iyidir; önündeki işi yok sayan hırs değil.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> İlk adımı olarak bu işe ihtiyaç duyan bir gelecek göster.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> "Departmanın en güçlü temsilcisi olup sonra yenilerini yetiştirmeye yardım etmek", "başka bir şeye geçmek"ten daha iyi karşılanır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c8">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></span><span class="ctag">Soru 08</span><span class="ckicker">Nasıl çalışırsın</span></div>
+    <h3>Bu işe nasıl yaklaşırdın?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bu rolü ciddi ciddi düşündün mü, yoksa sadece maaşı mı?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Basit bir ilk 90 gün planı ver — önce öğren, sonra harekete geç.</div></div>
+    </div>
+    <p class="desc">Bu, ödevini yapmış adayları ödüllendirir. <b>Kısa bir plan çiz: önce neyi öğrenirsin, kiminle konuşursun ve hedefleyeceğin erken kazanımlar neler</b> — ilk hafta her şeyi düzelteceğinmiş gibi yapmadan. Adım adım düşünebildiğini ve kendini çoktan o koltukta hayal ettiğini gösterir.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> "Önce X'i öğrenir, sonra Y'yi yapardım" şeklinde hazır bir yanıtla gel.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> "En iyi temsilciyi gölgele, katalog ve teslim sürelerini öğren, sonra kendi müşterilerimi işle" gerçek niyeti gösterir.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c9">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><span class="ctag">Soru 09</span><span class="ckicker">Nasıl çalışırsın</span></div>
+    <h3>En büyük başarın ne?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Senin için "iyi" neye benzer ve bunu kanıtlayabilir misin?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Bir sayısı, bir öncesi ve bir sonrası olan — ve bu işle ilgili — birini seç.</div></div>
+    </div>
+    <p class="desc">Yanıtın standartlarını ortaya koyar. <b>Güncel, ilgili ve ölçülebilir bir başarı seç</b> — yaptığın en büyük şey değil, bu roldeki başarıyı en iyi öngören şey. Kısa bir hikâye gibi anlat: durum, ne yaptığın ve sonuç.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> İlgili, ölçülebilir tek bir kazanım, uzun bir öne çıkanlar listesini yener.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> "Herkesin bittiğini söylediği otel sözleşmesini kapattım", "hedefi aştım"dan daha fazlasını anlatır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c10">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-heart"/></svg></span><span class="ctag">Soru 10</span><span class="ckicker">Nasıl çalışırsın</span></div>
+    <h3>Son işinde neyi sevdin, neyi sevmedin?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bir gün bizi de kötüler misin?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Sevdiklerin konusunda sıcak, sevmediklerin konusunda ölçülü ve profesyonel ol.</div></div>
+    </div>
+    <p class="desc">Sevmediklerin kısmı bir karakter sınavıdır. <b>Eski bir işvereni veya patronu asla yerin dibine sokma — sevmediğin şeyi bir şikâyet değil, aştığın ya da farklı yapmak istediğin bir şey olarak çerçevele.</b> Sevdiklerin, bu işin sunduklarıyla usulca örtüşmeli.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Durumu eleştir, insanları asla — ve kısa tut.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Mülakatçı olarak, son şirketini yakıp yıkan aday aynısını bize de yapar — bunu ağır tart.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PART III — UNDER PRESSURE ================= -->
+<section class="part" id="part3">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">03</div>
+    <div class="part-label">Bölüm III — Baskı altında</div>
+    <h2>Baskı, insanlar ve parayla ilgili sorular</h2>
+    <p class="lead">Son sorular, işler zorlaştığında nasıl davrandığını ölçer — bir ekiple, stres altında, para konusunda ve anında düşünmen istendiğinde. <b>Sakin, somut ve dürüst olmak hepsini kazandırır.</b></p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c11">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Soru 11</span><span class="ckicker">Baskı altında</span></div>
+    <h3>Bir ekipte çalıştığın bir anı anlat</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Ekibin geri kalanının aralarında olmasından memnun olacağı biri misin?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Senin payının net olduğu ve ekibin kazandığı gerçek bir hikâye anlat.</div></div>
+    </div>
+    <p class="desc">Belirsiz "harika bir ekip oyuncusuyum" iddiaları hiçbir şey kanıtlamaz. <b>Somut tek bir hikâye kullan — hedef, senin özel katkın, bir anlaşmazlığı nasıl yönettiğin ve ortak sonuç.</b> Kendi rolünü net bırakırken ekibe hakkını ver.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Bir sıfat değil, tek ve somut bir ekip hikâyesi hazır tut.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Satış, atölye ve lojistik birlikte yaşar ya da birlikte batar — devri daha gürültülü değil, daha pürüzsüz yapan birini dinliyoruz.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c12">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-message"/></svg></span><span class="ctag">Soru 12</span><span class="ckicker">Baskı altında</span></div>
+    <h3>İş arkadaşların senin hakkında ne der?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Her gün etrafındaki insanlara nasıl görünüyorsun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Onlardan alıntı yapar gibi yanıtla — ve bir referansın bunu doğrulayacağından emin ol.</div></div>
+    </div>
+    <p class="desc">Bu, aynı anda öz farkındalığı ve dürüstlüğü ölçer. <b>Meslektaşlarının gerçekten tanıyacağı, tercihen bir referansın doğrulayacağı birkaç özellik ver.</b> Burada abartmak tehlikelidir — yalnızca seninle çalışmış birinin gerçekten söyleyeceği şeyi söyle.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Yalnızca bir referansın kelimesi kelimesine tekrarlayacağı şeyi iddia et.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> İyi bir sinyal: "takılınca insanların sorduğu kişi." Bunu bir referans görüşmesinde kontrol edebiliriz.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c13">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></span><span class="ctag">Soru 13</span><span class="ckicker">Baskı altında</span></div>
+    <h3>Stres ve başarısızlıkla nasıl başa çıkıyorsun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Kötü bir günde sana ne olur — başa çıkar mısın yoksa çöker misin?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Başarısızlığın olduğunu kabul et, sonra onu ele alma yöntemini göster.</div></div>
+    </div>
+    <p class="desc">Hiç stres hissetmediğini ya da hiç başarısız olmadığını iddia etmek sahtekârlık olarak okunur. <b>Gerçek bir aksiliği kabul et, sonra kendini nasıl toparladığını, neyi değiştirdiğini ve ne öğrendiğini anlat.</b> Ölçülen şey baskı altındaki soğukkanlılıktır — bunu hikâyeyi anlatış biçiminde göster.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Gerçek bir başarısızlığı ve ondan toparlanmak için kullandığın sistemi söyle.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Geciken bir sevkiyat ya da kaybedilen bir anlaşma normaldir — müşteriyi erkenden arayan kişiyi isteriz, sessizliğe gömüleni değil.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c14">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></span><span class="ctag">Soru 14</span><span class="ckicker">Baskı altında</span></div>
+    <h3>Ne kadar para istiyorsun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Değerini biliyor musun ve makul olacak mısın?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Piyasa aralığını bil, sunduğun değere demir at, bir sayıyı çok erken ağzından kaçırma.</div></div>
+    </div>
+    <p class="desc">Para soruları hazırlığı ve soğukkanlılığı ödüllendirir. <b>Rolün aralığını araştır, beklentini kattığın değere bağla ve tüm paketi anlamadan kesin bir rakam vermekten kaçın.</b> Hedeflenecek ton, açgözlülük olmadan özgüvendir.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> İçeri aralığı bilerek gir; bir dilek değil, değere bağlı bir aralıkla yanıtla.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Rolleri seviyeye göre bantlıyoruz — ücret konusunda gerçekçi ve kanıta dayalı bir adayı yerleştirmek ve elde tutmak daha kolaydır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c15">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></span><span class="ctag">Soru 15</span><span class="ckicker">Baskı altında</span></div>
+    <h3>Bana yaratıcılığını göster</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Panik yapmadan anında düşünebiliyor musun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Açık ve istekli kal; sakince sunulan iyi bir fikir, donup kalınan kusursuz bir fikri yener.</div></div>
+    </div>
+    <p class="desc">İster "bana bu kalemi sat" olsun ister "showroom'umuzu nasıl geliştirirdin?", sınanan şey deha değil, soğukkanlılık ve açıklıktır. <b>İstekli olmaktan yana hata yap, firmanın gerçek sorunları etrafında çerçevelenmiş birkaç fikir sun ve kusursuz yanıtı bekleyerek donup kalma.</b> Zorda bırakılmayı nasıl yönettiğin, fikrin kendisinden daha önemlidir.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Enerjiyle ve gerçek bir fikirle yanıt ver; kusursuzluk için oyalanma.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> "Bu köşeyi nasıl düzenlerdin?" birinin anında nasıl düşündüğünü gösterir — müşteri önünde tam olarak yapacağı şey.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PART IV — CAREER GOALS ================= -->
+<section class="part" id="part4">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">04</div>
+    <div class="part-label">Bölüm IV — Kariyer hedefleri</div>
+    <h2>Planlarınla ilgili sorular</h2>
+    <p class="lead">Bu on dört soru tek bir şeyi ölçer: bu iş gerçek bir planın parçası mı, yoksa her yere başvurup umut mu ediyorsun? Kazanmanın yolu tutarlı bir hikâye — <b>neden bu rol, neden bu şirket, neden şimdi ve neden kalacağın.</b></p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c16">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-target"/></svg></span><span class="ctag">Soru 16</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Başvurduğun işi anlat</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bu rolü gerçekten anlıyor musun, yoksa otomatiğe bağlayıp mı başvurdun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Rolü tek bir net cümleyle özetle, sonra gerçekte ne içerdiğini bildiğini göster.</div></div>
+    </div>
+    <p class="desc">İşi onlar biliyor — asıl test, <i>senin</i> bilip bilmediğin. <b>Tam unvanı ve rolün özünü söyle, sonra günlük işleyişi ve çözdüğü problemi anladığını gösteren bir cümle ekle.</b> Belirsiz bir yanıt "her işe başvurdum" gibi okunur.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> İçeri girmeden önce rolü kendi cümlelerinle net biçimde anlatabil.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Rolü sana geri anlatamayan bir aday hazırlık yapmamıştır — müşteri karşısında nasıl hazırlanacağının kötü bir işareti.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c17">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-message"/></svg></span><span class="ctag">Soru 17</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Bu pozisyonu nereden duydun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bize gerçekten ilgili misin, yoksa elli başvurudan biri miyiz?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Bunu sadece bir kanal değil, şirkete ilgi duymanın bir nedenine çevir.</div></div>
+    </div>
+    <p class="desc">Tuzağı olan sıradan bir soru. "İş ilanı sitesinde gördüm" sorun değil ama sönük kalır. <b>Mümkünse gerçek bir ilgiye bağla — bir referans, gördüğün bir ürün, şirketin itibarı.</b> Bu, başvurunun gelişigüzel değil bilinçli olduğunu gösterir.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Yanıtı, başvurunun bilinçli olduğunu göstermek için kullan.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> "Bir arkadaşım önerdi" ya da "mağazayı ziyaret ettim" kanaldan daha çok şey anlatır — gerçek ilgiye işaret eder.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c18">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></span><span class="ctag">Soru 18</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Neden bu şirkette çalışmak istiyorsun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bizi araştırdın mı, yoksa bu yanıt herhangi bir şirket için mi geçerli?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Hiçbir rakibin iddia edemeyeceği, şirkete özgü bir şey söyle.</div></div>
+    </div>
+    <p class="desc">Başarısız olmanın en hızlı yolu, her işverene uyan genel bir yanıt. <b>Özgül bir şeye işaret et — işin kendisi, marka, pazardaki konumu, şirketin çalışma biçimi — ve bunu istediğin şeye bağla.</b> <i>Onları</i> seçtiğini göster.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Yanıtın bir rakip firmaya kelimesi kelimesine uyuyorsa, yeterince iyi değildir.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Güçlü yanıtlar mobilyamıza, bir mağazaya, bir projeye ya da pazardaki yerimize değinir — "büyüyen bir şirket" demez.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c19">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></span><span class="ctag">Soru 19</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Seni ne motive eder?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bu iş, özellikle bu iş, seni gerçekten meşgul tutar mı?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">İşin gerçekten sunduğu motivasyonları seç — ve dürüst ol.</div></div>
+    </div>
+    <p class="desc">Seni harekete geçiren şeyin, rolün sunduğuyla örtüşüp örtüşmediğini bilmek isterler. <b>İşin gerçekten verebileceği motivasyonları seç — problem çözme, müşteriler, zanaat, gelişim — ve "para"yı başa koyma.</b> Rolün sunmadığı bir motivasyonu söylersen, gelecekteki bir kaçış riskini işaret etmiş olursun.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Motivasyonunu işin gerçekten sunduğuyla eşleştir.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Yalnızca tek başına çalışmayla motive olan biri, müşteriyle yüz yüze bir mağazada yıpranır — bunu şimdi öğrenmek daha iyi.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c20">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></span><span class="ctag">Soru 20</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Şu anki işveren karşı teklif yapsa onlarda kalır mıydın?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bu işi gerçekten istiyor musun, yoksa bizi koz olarak mı kullanıyorsun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Ayrılma nedenlerinin para değil, rolle ilgili olduğunu netleştir.</div></div>
+    </div>
+    <p class="desc">İşe alım yöneticileri, teklifi patronuna götürüp zam koparan adaylara yatırım yapmaktan nefret eder. <b>Hamleyi, bu rolün mevcut işinin veremeyeceği neyi sunduğu etrafında çerçevele</b> — böylece bir karşı teklif temeli değiştirmez.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Ayrılma nedenlerinin bir zamla çözülemeyeceğini belli et.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Birinin sadece koz için pazarlık yaptığını erken öğrenmeyi tercih ederiz — bu herkese boşa giden bir teklifi kurtarır.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c21">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-route"/></svg></span><span class="ctag">Soru 21</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Bu işin ulaşımı sana uygun mu?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Pratik gerçekler üç ay içinde işi bırakmana yol açar mı?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Lojistik konusunda dürüst ol ve üzerine düşündüğünü göster.</div></div>
+    </div>
+    <p class="desc">Numara değil, pratik bir eleme. Ulaşım, çalışma saatleri ya da konum gerçek bir sorunsa, aksini iddia etmek sorunu sadece erteler. <b>Üzerine düşündüğünü ve işe yarar bir planın olduğunu göster</b> — bu, rahat bir "sorun değil"den daha çok güven verir.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Henüz çözmediğin lojistiği geçiştirme.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Mağaza saatleri ve fabrika ziyaretleri gerçek — ulaşım kaygılarını ikinci haftadan sonra değil, mülakatta açmak daha iyi.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c22">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></span><span class="ctag">Soru 22</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Bu iş uzun vadeli planlarına nasıl uyuyor?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v"><i>Bizim</i> problemimizi çözmeyi ne kadar gerçekten istiyorsun — kendi gündemine karşı?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Rolün planında gerçek bir adım olduğunu göster, bir bekleme noktası değil.</div></div>
+    </div>
+    <p class="desc">İşin <i>içinden</i> geçen bir hırs isterler, işin ötesine giden değil. <b>Rolü, gittiğin yöne bağla ki gerçek bir adım gibi görünsün — ama odağı, işi hızlı bir basamak olarak kullanmak yerine burada katkı sağlamakta tut.</b></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Rolü planında gerçek bir bölüm yap, bir mola değil.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Bizimle birlikte büyüyen insanları destekleriz — bu rolün bir şeye, tercihen burada, nasıl zemin hazırladığını göster.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c23">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></span><span class="ctag">Soru 23</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Çalışmak isteyeceğin üç şirket say</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Pazarımızı anlıyor musun — ve burada mı, yoksa her yerde mi mutlu olursun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Araştırmanı, alanı tanıdığını göstermek için kullan; merkeze bizi koy.</div></div>
+    </div>
+    <p class="desc">Hem pazar farkındalığını hem bağlılığı aynı anda ölçer. <b>Sektörde mantıklı şirketler say — güçlü bir rakip, ilginç bir yeni oyuncu — ama gerçekten istediğinin bu olduğunu netleştir.</b> Asla tüm firmalar aynı görünüyor deme; işverenler ayrı olduklarını hissetmek ister.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Alanı tanıdığını göster, ama hangisini istediğin konusunda kuşku bırakma.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Rakiplerimizi ve Mozaik'i farklı kılanı bilmek, bizi temsil edecek birinde tam da istediğimiz farkındalık.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c24">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Soru 24</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Başka nerelere başvurdun? Başka kimlerle görüşüyorsun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bir rakip seni kapmak üzere mi?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Övünmeden aranan biri gibi görün — ve bizi ilk tercihin olarak tut.</div></div>
+    </div>
+    <p class="desc">Bir tür sosyal kanıt: başkalarının seni istediğini bilmek değerini artırır. <b>Ciddi ve aranan biri olduğunu göstermek için birkaç inandırıcı, ilgili başvuru belirt, sonra seçeceğin rolün bu olduğunu netleştir.</b> Fazla paylaşma ya da abartma.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Seçeneklerin olduğunu ima et — ama istediğinin bu olduğunu.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Güçlü bir adayın başka yerlerle görüşmesi sorun değil — yalnızca ilk tercihleri olduğumuzu bilmek isteriz.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c25">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-filter"/></svg></span><span class="ctag">Soru 25</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Neden bu kadar sık iş değiştirdin?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Seni işe aldıktan birkaç ay sonra bizi bırakacak mısın?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Her hamleyi, bir işverenin anlayışla karşılayabileceği şekilde açıkla.</div></div>
+    </div>
+    <p class="desc">Sık hamleler, mülakatçıları boşa giden işe alım maliyetleri konusunda tedirgin eder. <b>Her değişime işverenlerin anlayacağı bir neden ver — taşınma, kısa süreli bir sözleşme, gerçek kariyer gelişimi, şirket türü değişikliği, kontrolün dışındaki yeniden yapılanmalar — sonra bu rolde neden kalacağını onlara güven ver.</b></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Her hamleye mantıklı bir neden ver, sonra neden bunun kalıcı olduğunu açıkla.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Her hamlenin ardındaki net ve dürüst hikâye, iş sayısından daha önemli — bundan sonrası için istikrar dinliyoruz.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c26">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-heart"/></svg></span><span class="ctag">Soru 26</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Hayalindeki iş ne?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Yolunda sana yardımcı olabilir miyiz — yoksa bu senin için yanlış iş mi?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Hayali küçült, bu rolün sana zaten verdiklerini öne çıkar.</div></div>
+    </div>
+    <p class="desc">Hayalin astronot olmaksa başın belada; tam da bu işse sana inanmazlar. <b>Konuyu hafif ve iyi mizahla ele al, sonra bu rolün sunduğu, seni gerçekten çeken şeylere geri dön.</b> Fazla ciddiye alma.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Hafif tut, sonra bu işin sana gerçekten verdiği şeyde karar kıl.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Hayatının fantezisine ihtiyacımız yok — buradaki işin, keyif aldığın şeye gerçekten uyup uymadığını bilmek isteriz.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c27">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-book"/></svg></span><span class="ctag">Soru 27</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>İdeal çalışma ortamın ne?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Tercihlerin, bizim gerçekte çalışma biçimimizle uyumlu mu?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Görüşmekte olduğun ortama yakın bir ortam tarif et.</div></div>
+    </div>
+    <p class="desc">Dürüst bir uyumsuzluk kimseye yardımcı olmaz, ama gerçek iş yerinden tamamen farklı bir yanıt kuşku uyandırır. <b>İyi iş çıkarmana yardımcı olan şeyi, role uyan terimlerle tarif et — işbirlikçi, müşteriyle yüz yüze, uygulamalı — kendin olmayan biri gibi davranmadan.</b></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Dürüst ol, ama işin gerçekten karşılayabileceği terimlerle çerçevele.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Mağaza ve fabrika hareketli, insanlarla iç içe yerler — tam sessizliğe ihtiyaç duyan biri bunu baştan bilmeli.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c28">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-zap"/></svg></span><span class="ctag">Soru 28</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Şu anki işinden neden ayrılmak istiyorsun?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Bize doğru mu koşuyorsun, yoksa onlardan mı kaçıyorsun?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Neye doğru gittiğinden bahset; mevcut işverenini asla kötüleme.</div></div>
+    </div>
+    <p class="desc">Mevcut işe dair olumsuzluk bir tehlike işareti — bir gün bizden de aynı şekilde bahsedeceğini düşündürür. <b>Hamleyi bir şeye doğru gitmek olarak çerçevele: gelişim, daha iyi bir uyum, özellikle bu rol.</b> Gerçek neden hayal kırıklığı olsa bile nazik kal.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Eskisinden kaçmak yerine yeni role doğru koş.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Birinin son işvereninden bahsediş biçimi, bizden bahsedeceği biçimdir — şikâyet değil, zarafet dinliyoruz.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c29">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><span class="ctag">Soru 29</span><span class="ckicker">Kariyer hedefleri</span></div>
+    <h3>Özgeçmişindeki boşlukları anlat</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">Gerçek soru</div><div class="v">Boşluğu boşa mı harcadın, yoksa onunla bir şey mi yaptın?</div></div>
+      <div class="b"><div class="k">Ana taktik</div><div class="v">Dürüst bir neden ver ve o zamanla ne yaptığını göster.</div></div>
+    </div>
+    <p class="desc">Boşluklar eleme sebebi değil — açıklanmamış olanlar öyle. <b>Gerçek nedeni (eğitim, bakım, seyahat, işten çıkarılma, zorlu bir piyasa) kısaca ve özür dilemeden ver, sonra neyi sürdürdüğünü ya da öğrendiğini göster.</b> Zorlu bir ekonomide hiç de yalnız değilsin.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Çıkarım:</b> Boşluğu açıkça açıkla, sonra zamanın boşa gitmediğini göster.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>Mozaik'te:</b> Bir boşluğun dürüst, olağan bir açıklaması, tarihlerin üzerinden belirsizce geçmekten daha çok güven inşa eder.</div></div>
+    </div>
+  </article>
+</section>
+
+</div>
+
+<!-- ================= CLOSING ================= -->
+<section class="cta">
+  <div class="inner">
+    <div class="reveal">
+      <span class="micro" style="color:rgba(255,255,255,0.7)">Hatırlanması gereken tek şey</span>
+      <h2 style="margin-top:14px;">Her soru aslında aynı sorudur: neden sen?</h2>
+      <p>Yirmi dokuzunun ardında tek bir soru var — bu iş için neden seni seçelim? Her birini role bağlı kısa, somut ve dürüst bir örnekle yanıtla; böylece önemli olan tek soruyu yanıtlamış olursun. Aynı bakış açısı masanın diğer tarafında da işimize yarar: sıfatlara göre değil, kanıta göre işe al.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="p"><div class="n">01 — Sen kimsin</div><div class="t">Kendini işe göre tanı; sıfatlar yerine kanıt.</div></div>
+      <div class="p"><div class="n">02 — Nasıl çalışırsın</div><div class="t">Az bakım gerektiren, gerçekçi, bir planı ve geçmiş karnesi olan.</div></div>
+      <div class="p"><div class="n">03 — Baskı altında</div><div class="t">Ekipler, başarısızlık, para ve anında düşünme konusunda sakin, somut ve dürüst.</div></div>
+      <div class="p"><div class="n">04 — Kariyer hedefleri</div><div class="t">Tutarlı bir hikâye: neden bu rol, neden bu şirket, neden şimdi, neden kalacağın.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="complete" id="completeBox"></div>
+
+<footer class="foot">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <div class="src">Sorular ve "gerçek soru / ana taktik" çerçevesi <b>James Reed, "Why You? 101 Interview Questions You'll Never Fear Again" (Portfolio Penguin)</b> kitabından alınmıştır. Kitabın tüm hakları yazara ve yayıncıya aittir; bu sayfa yalnızca Mozaik iç eğitimi için yazılmış özgün bir özettir. Örnekler bize aittir. Kraken Tasarım Sistemi ile biçimlendirilmiştir.</div>
+  </div>
+</footer>
+
+<script src="../shared/course.js" defer></script>
+</body>
+</html>

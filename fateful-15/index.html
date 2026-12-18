@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fateful 15 — Mozaik Academy</title>
+<meta name="description" content="The fifteen classic interview questions — the real question behind each, a tactic, and a Mozaik example. From Why You? by James Reed.">
+<script>
+(function(){
+  try{
+    var CUR='en';
+    var saved=localStorage.getItem('mozaik_lang');
+    if(saved && saved!==CUR && location.search.indexOf('l=1')<0){
+      location.replace((CUR==='en'?'tr.html':'index.html')+'?l=1');
+    }
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../shared/course.css">
+<link rel="stylesheet" href="../shared/academy.css">
+<script>window.MOZAIK = {
+  "lang": "en",
+  "page": "course",
+  "id": "fateful-15",
+  "tour": [
+    { "n": "Interview Training", "t": "Welcome, {name} 👋",
+      "b": "The fifteen classic interview questions — what each one is really asking, how to answer it well, and what it looks like on both sides of a Mozaik interview. About 25 minutes." },
+    { "n": "Step 1 of 2", "t": "Jump to any question",
+      "b": "Use the menu along the top. On a phone, tap ☰ for the full list of fifteen." },
+    { "n": "Step 2 of 2", "t": "Mark it complete when you finish",
+      "b": "There is a “Mark as complete” button at the bottom of the page." }
+  ]
+};</script>
+<style>
+  .qside{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:2px 0 4px; }
+  .qside .b{ border:1px solid var(--border-gray); border-radius:12px; padding:13px 15px; background:#fff; }
+  .qside .k{ font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--kraken-purple); margin-bottom:5px; }
+  .qside .v{ font-size:14.5px; color:#101114; line-height:1.5; }
+  .qside .real .k{ color:var(--cool-gray); }
+  @media(max-width:620px){ .qside{ grid-template-columns:1fr; } }
+</style>
+<script src="../shared/academy.js" defer></script>
+</head>
+<body>
+<div id="gate"><div class="card" id="gateCard"></div></div>
+<div class="progress" id="progress"></div>
+
+<svg class="iconsheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="_ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></g>
+    <linearGradient id="fireGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dc2626"/><stop offset="0.55" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+  </defs>
+  <symbol id="ic-person" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="6.5" r="3.3"/><path d="M5.8 21.5c0-5.4 2.3-9 6.2-9s6.2 3.6 6.2 9z"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V20l-4-2.5v-4z"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L12 17l-5.4 2.7 1.2-6.1L3.3 9.4l6.1-.8z"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M18 20a6 6 0 0 0-3.5-5.5"/></symbol>
+  <symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z"/></symbol>
+  <symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7 11M17 6h3v1.5A3.5 3.5 0 0 1 17 11M9.5 19h5M10 14.5l-.5 4.5h5l-.5-4.5"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.7-9.2-9.1A4.7 4.7 0 0 1 12 6.3a4.7 4.7 0 0 1 9.2 4.6C19 15.3 12 20 12 20z"/></symbol>
+  <symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3.8 5 5.2 5 9.2a5 5 0 0 1-10 0c0-1.8.8-3 1.8-4 .2 1.8 1.2 2.6 2.2 2.6-.4-2.8-1.2-5-1.2-7.8z"/></symbol>
+  <symbol id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 21h10M6 7l-3 6h6zM18 7l-3 6h6zM4.5 7h15"/><circle cx="12" cy="5" r="1.3"/></symbol>
+  <symbol id="ic-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></symbol>
+</svg>
+
+<nav class="top">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <a class="backlink" href="../index.html">← Academy</a>
+    <a class="langswitch navlang" href="tr.html" data-setlang="tr">Türkçe</a>
+    <div class="spacer"></div>
+    <div class="toc" id="toc">
+      <a href="#c1">1 · You</a>
+      <a href="#c2">2 · Why us</a>
+      <a href="#c3">3 · Strengths</a>
+      <a href="#c4">4 · Weaknesses</a>
+      <a href="#c5">5 · Bring</a>
+      <a href="#c6">6 · Managing</a>
+      <a href="#c7">7 · Five years</a>
+      <a href="#c8">8 · Approach</a>
+      <a href="#c9">9 · Achievement</a>
+      <a href="#c10">10 · Last job</a>
+      <a href="#c11">11 · Team</a>
+      <a href="#c12">12 · Colleagues</a>
+      <a href="#c13">13 · Pressure</a>
+      <a href="#c14">14 · Money</a>
+      <a href="#c15">15 · Creativity</a>
+      <a href="#c16">16 · The role</a>
+      <a href="#c17">17 · How you heard</a>
+      <a href="#c18">18 · Why us</a>
+      <a href="#c19">19 · Motivation</a>
+      <a href="#c20">20 · Counter-offer</a>
+      <a href="#c21">21 · Commute</a>
+      <a href="#c22">22 · Long-term</a>
+      <a href="#c23">23 · Three firms</a>
+      <a href="#c24">24 · Where else</a>
+      <a href="#c25">25 · Job changes</a>
+      <a href="#c26">26 · Dream job</a>
+      <a href="#c27">27 · Environment</a>
+      <a href="#c28">28 · Why leaving</a>
+      <a href="#c29">29 · CV gaps</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#c1">1 · Tell me about yourself</a>
+  <a href="#c2">2 · Why this job?</a>
+  <a href="#c3">3 · Your strengths</a>
+  <a href="#c4">4 · Your weaknesses</a>
+  <a href="#c5">5 · What you'll bring</a>
+  <a href="#c6">6 · Management style</a>
+  <a href="#c7">7 · Five years</a>
+  <a href="#c8">8 · Approach the job</a>
+  <a href="#c9">9 · Your achievement</a>
+  <a href="#c10">10 · Your last job</a>
+  <a href="#c11">11 · A time in a team</a>
+  <a href="#c12">12 · What colleagues say</a>
+  <a href="#c13">13 · Stress &amp; failure</a>
+  <a href="#c14">14 · Money</a>
+  <a href="#c15">15 · Creativity</a>
+  <a href="#c16">16 · Describe the role</a>
+  <a href="#c17">17 · How you heard about it</a>
+  <a href="#c18">18 · Why this company</a>
+  <a href="#c19">19 · What motivates you</a>
+  <a href="#c20">20 · A counter-offer</a>
+  <a href="#c21">21 · The commute</a>
+  <a href="#c22">22 · Long-term plans</a>
+  <a href="#c23">23 · Three companies</a>
+  <a href="#c24">24 · Where else you applied</a>
+  <a href="#c25">25 · Changing jobs often</a>
+  <a href="#c26">26 · Your dream job</a>
+  <a href="#c27">27 · Ideal environment</a>
+  <a href="#c28">28 · Why you're leaving</a>
+  <a href="#c29">29 · Gaps in your CV</a>
+</div>
+
+<header class="hero">
+  <span class="eyebrow"><span class="dot"></span><span class="micro" style="color:var(--kraken-purple)">Team Training · Interviews</span></span>
+  <h1>A handful of questions decide most interviews. <em>Here's what each one is really asking.</em></h1>
+  <p class="sub">The "Fateful 15" classic questions plus the Career Goal questions — the ones you're most likely to be asked, and the ones interviewers judge hardest. For every question: the real question hiding behind it, a one-line tactic, and how it plays out on both sides of a Mozaik interview. Useful whether you're the candidate or the one doing the hiring.</p>
+  <div class="hero-meta">
+    <div class="stat"><div class="v count" style="color:var(--kraken-purple)">29</div><div class="l">Questions</div></div>
+    <div class="stat"><div class="v count">4</div><div class="l">Parts: You · How you work · Under pressure · Career goals</div></div>
+    <div class="stat"><div class="v">2</div><div class="l">Sides: candidate &amp; interviewer</div></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= PART I — WHO YOU ARE ================= -->
+<section class="part" id="part1">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">01</div>
+    <div class="part-label">Part I — Who you are</div>
+    <h2>The questions about you</h2>
+    <p class="lead">The opening questions all test the same thing: <b>do you know yourself, and do you understand our problem?</b> The trap is talking about who you are in general. The win is talking about who you are <i>in relation to this job.</i></p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c1">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-person"/></svg></span><span class="ctag">Question 01</span><span class="ckicker">Who you are</span></div>
+    <h3>Tell me about yourself</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Who are you, and can you choose what matters and stop talking on time?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Rehearse a 60-second structure and deliver it without asking permission.</div></div>
+    </div>
+    <p class="desc">It feels open, but it isn't. It measures self-confidence and preparation more than anything else. <b>Have a short, rehearsed shape — a few sentences that tell a story of progression and land where this job begins.</b> Don't start by asking "personal or professional?", don't drift, and don't end with "…is that enough?" — mirror the interviewer's words to signal you're done.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Walk in with a 60-second version ready, and a longer one if they ask for more.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> As the interviewer, this is your read on composure — a candidate who rambles here will ramble in front of a client.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c2">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></span><span class="ctag">Question 02</span><span class="ckicker">Who you are</span></div>
+    <h3>Why this job — how does it fit your plans?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Will you actually take this job, stay, and care — or is it a stepping stone?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Connect the dots from your past, through this role, into where you're heading.</div></div>
+    </div>
+    <p class="desc">Interviewers fear hiring someone who leaves in six months. <b>Show a logical line: what you've done leads naturally into this role, and this role leads naturally into where you want to go.</b> Reference the company and the specific job, not "I'm looking for a new challenge."</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Make the job look like the obvious next step in your story, not a random application.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Strong answers mention our work — a showroom they've seen, a project, the brand — not just "a role in sales."</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c3">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-zap"/></svg></span><span class="ctag">Question 03</span><span class="ckicker">Who you are</span></div>
+    <h3>What are your greatest strengths?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Do you really know yourself, and do you know what our problem is?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Answer with the job description in mind. Go easy on adjectives, heavy on hard data.</div></div>
+    </div>
+    <p class="desc">Most people recite a dusty old list of adjectives — "hard-working, trustworthy." <b>Adjectives don't solve the employer's problem; evidence does.</b> Pick strengths that map onto this job's requirements, name the context you used them in, and give a concrete result with dates, numbers and ideally someone else who noticed.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> One strength that matters here, backed by a real example beats three adjectives.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> "I read trends" means little; "I spotted the shift to warmer finishes and it lifted my showroom's close rate" means a lot.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c4">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-filter"/></svg></span><span class="ctag">Question 04</span><span class="ckicker">Who you are</span></div>
+    <h3>What are your greatest weaknesses?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Are you self-aware and honest — or will you give me a rehearsed dodge?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Name a real one, then show the evidence that you're working on it.</div></div>
+    </div>
+    <p class="desc">The canned "I'm a perfectionist" answer is spotted instantly and counts against you. <b>Pick a genuine weakness that isn't fatal for the role, and pair it with what you're actively doing about it.</b> Honesty here reads as maturity; pretending you have none reads as either dishonest or oblivious.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> A real weakness + a visible fix beats a fake weakness every time.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> As interviewer, listen for self-awareness — the rep who can name a gap is the one who'll ask for help instead of hiding a mistake.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c5">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></span><span class="ctag">Question 05</span><span class="ckicker">Who you are</span></div>
+    <h3>What will your skills and ideas bring to us?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">What do we get that we don't already have?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Frame ideas as things you've actually executed — execution counts as much as the idea.</div></div>
+    </div>
+    <p class="desc">Ideas are cheap and easily copied; <b>what's valuable is ideas you've carried out yourself.</b> Be generous and enthusiastic, tie your ideas to the firm's real problems and opportunities, and lean on examples where you didn't just think of something — you shipped it.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> "Here's what I'd do" is weaker than "here's what I did, and what it changed."</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Someone who re-merchandised a corner and watched sales move is more bankable than someone with a slide of untested ideas.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PART II — HOW YOU WORK ================= -->
+<section class="part" id="part2">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">02</div>
+    <div class="part-label">Part II — How you work</div>
+    <h2>The questions about how you work</h2>
+    <p class="lead">This middle set is really the interviewer asking <b>"will you fit, and will I enjoy managing you?"</b> They're picturing you in the role and in the team. Answer each one as evidence, not opinion.</p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c6">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Question 06</span><span class="ckicker">How you work</span></div>
+    <h3>What's your preferred management style?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Are you and I going to get on?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Aim to be the boss — and the subordinate — you'd always want, even though nobody's perfect.</div></div>
+    </div>
+    <p class="desc">The interviewer is often your future boss, and their style won't change for you. <b>Show you can work under your own steam while respecting that a workplace is hierarchical</b> — you take direction well and give and receive news with grace. Don't list ten precise demands about how you must be managed; a boss is the boss, like it or not.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Signal low-maintenance and high-trust, not a long list of conditions.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> With small teams per department, the answer we want is "brief me once and let me run" — not "manage me closely."</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c7">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-route"/></svg></span><span class="ctag">Question 07</span><span class="ckicker">How you work</span></div>
+    <h3>Where do you see yourself in five years?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Is this role on your path, or are you just passing through?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Point your ambition through this job, not around it.</div></div>
+    </div>
+    <p class="desc">They're not testing your crystal ball; they're testing commitment and realism. <b>Describe growth that runs through this role — mastering it, then growing from it — rather than a plan that uses the company as a waiting room.</b> Ambition is good; ambition that ignores the job in front of you is not.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Show a future that needs this job as its first step.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> "Become the strongest rep in the department, then help train the next ones" lands better than "move into something else."</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c8">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></span><span class="ctag">Question 08</span><span class="ckicker">How you work</span></div>
+    <h3>How would you approach this job?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Have you thought about this role seriously, or just the salary?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Give a simple first-90-days plan — learn, then act.</div></div>
+    </div>
+    <p class="desc">This rewards candidates who've done their homework. <b>Sketch a short plan: what you'd learn first, who you'd talk to, and the early wins you'd aim for</b> — without pretending you'll fix everything in week one. It shows you can think in steps and that you've already imagined yourself in the seat.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Come with a "first I'd learn X, then I'd do Y" answer ready.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> "Shadow the top rep, learn the catalogue and lead times, then work my own accounts" shows real intent.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c9">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><span class="ctag">Question 09</span><span class="ckicker">How you work</span></div>
+    <h3>What's your greatest achievement?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">What does "good" look like to you, and can you prove it?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Pick one with a number, a before and an after — and relevance to this job.</div></div>
+    </div>
+    <p class="desc">Your answer reveals your standards. <b>Choose an achievement that's recent, relevant, and measurable</b> — not the biggest thing you've ever done, but the one that best predicts success in this role. Tell it as a short story: the situation, what you did, and the result.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> One relevant, measurable win beats a long highlights reel.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> "Closed the hotel contract everyone said was dead" tells us more than "exceeded target."</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c10">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-heart"/></svg></span><span class="ctag">Question 10</span><span class="ckicker">How you work</span></div>
+    <h3>What did you like and dislike about your last job?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Will you bad-mouth us one day too?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Be warm about the likes, measured and professional about the dislikes.</div></div>
+    </div>
+    <p class="desc">The dislikes half is a character test. <b>Never trash a former employer or boss — frame what you disliked as something you've outgrown or want to do differently</b>, not a grievance. What you liked should quietly line up with what this job offers.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Criticise the situation, never the people — and keep it short.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> As interviewer, a candidate who torches their last company will do the same to us — weigh it heavily.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PART III — UNDER PRESSURE ================= -->
+<section class="part" id="part3">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">03</div>
+    <div class="part-label">Part III — Under pressure</div>
+    <h2>The questions about pressure, people and money</h2>
+    <p class="lead">The last questions probe how you behave when it's hard — with a team, under stress, around money, and when asked to think on your feet. <b>Calm, specific and honest wins all of them.</b></p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c11">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Question 11</span><span class="ckicker">Under pressure</span></div>
+    <h3>Tell me about a time you worked in a team</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Are you someone the rest of the team will be glad to have?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Tell one real story where your part was clear and the team won.</div></div>
+    </div>
+    <p class="desc">Vague "I'm a great team player" claims prove nothing. <b>Use one concrete story — the goal, your specific contribution, how you handled a disagreement, and the shared result.</b> Credit the team while making your own role unmistakable.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Have a single, specific team story ready — not an adjective.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Sales, the workshop and logistics live or die together — we're listening for someone who makes the handover smoother, not louder.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c12">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-message"/></svg></span><span class="ctag">Question 12</span><span class="ckicker">Under pressure</span></div>
+    <h3>What do your co-workers say about you?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">How do you come across to the people around you every day?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Answer as if quoting them — and make sure a reference would back it up.</div></div>
+    </div>
+    <p class="desc">This checks self-awareness and honesty at once. <b>Give a couple of qualities your colleagues would genuinely recognise, ideally the ones a reference will confirm.</b> Overclaiming here is dangerous — say only what someone who's worked with you would actually say.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Only claim what a reference would echo word-for-word.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> A good signal: "the one people ask when they're stuck." We can check that in a reference call.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c13">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></span><span class="ctag">Question 13</span><span class="ckicker">Under pressure</span></div>
+    <h3>How do you deal with stress and failure?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">What happens to you on a bad day — do you cope or crumble?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Admit failure happens, then show your method for handling it.</div></div>
+    </div>
+    <p class="desc">Claiming you never feel stress or never fail reads as dishonest. <b>Acknowledge a real setback, then walk through how you steadied yourself, what you changed, and what you learned.</b> Composure under pressure is the thing being measured — show it in how you tell the story.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Name a real failure and the system you used to recover from it.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> A delayed shipment or a lost deal is normal — we want the person who calls the client early, not the one who goes quiet.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c14">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></span><span class="ctag">Question 14</span><span class="ckicker">Under pressure</span></div>
+    <h3>How much money do you want?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Do you know your worth, and will you be reasonable?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Know the market range, anchor on value delivered, don't blurt a number too early.</div></div>
+    </div>
+    <p class="desc">Money questions reward preparation and composure. <b>Do your research on the range for the role, tie your expectation to the value you bring, and avoid naming a hard figure before you understand the full package.</b> Confidence without greed is the tone to hit.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Walk in knowing the range; answer with a range tied to value, not a wish.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> We band roles by level — a candidate who's realistic and evidence-based about pay is easier to place and keep.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c15">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></span><span class="ctag">Question 15</span><span class="ckicker">Under pressure</span></div>
+    <h3>Show me your creativity</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Can you think on your feet without panicking?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Stay open and enthusiastic; a decent idea delivered calmly beats a perfect one frozen.</div></div>
+    </div>
+    <p class="desc">Whether it's "pitch me this pen" or "how would you improve our showroom?", the test is composure and openness, not genius. <b>Err on the side of enthusiasm, offer a few ideas framed around the firm's real problems, and don't freeze waiting for the perfect answer.</b> How you handle being put on the spot matters more than the idea itself.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Respond with energy and a real idea; don't stall for perfection.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> "How would you lay out this corner?" tells us how someone thinks live — exactly what they'll do in front of a client.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PART IV — CAREER GOALS ================= -->
+<section class="part" id="part4">
+  <div class="part-head reveal anchor">
+    <div class="part-ghost">04</div>
+    <div class="part-label">Part IV — Career goals</div>
+    <h2>The questions about your plans</h2>
+    <p class="lead">These fourteen test one thing: does this job fit a real plan, or are you applying everywhere and hoping? The win is a coherent story — <b>why this role, why this company, why now, and why you'll stay.</b></p>
+  </div>
+
+  <article class="card-c reveal anchor" id="c16">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-target"/></svg></span><span class="ctag">Question 16</span><span class="ckicker">Career goals</span></div>
+    <h3>Please describe the job you've applied for</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Do you actually understand this role, or did you apply on autopilot?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Sum the role up in one tight sentence, then show you know what it really involves.</div></div>
+    </div>
+    <p class="desc">They know the job — they're testing whether <i>you</i> do. <b>Give the exact title and the core of what the role delivers, then a line that shows you understand the day-to-day and the problem it solves.</b> A vague answer reads as "I applied to everything."</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Be able to describe the role crisply, in your own words, before you walk in.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> A candidate who can't describe the role back to you hasn't prepared — a warning sign for how they'll prep in front of a client.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c17">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-message"/></svg></span><span class="ctag">Question 17</span><span class="ckicker">Career goals</span></div>
+    <h3>How did you hear about the position?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Are you genuinely interested in us, or are we one of fifty applications?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Turn it into a reason you're drawn to the company, not just a channel.</div></div>
+    </div>
+    <p class="desc">A throwaway question with a trap. "I saw it on a job board" is fine but flat. <b>Where you can, tie it to a real interest — a referral, a product you've seen, the firm's reputation.</b> It signals the application was deliberate, not scattershot.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Use the answer to show the application was intentional.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> "A colleague recommended you" or "I've visited the showroom" tells us more than the channel — it hints at real interest.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c18">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg></span><span class="ctag">Question 18</span><span class="ckicker">Career goals</span></div>
+    <h3>Why do you want to work at this company?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Have you researched us, or could this answer be about anyone?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Name something specific to the company that no competitor could claim.</div></div>
+    </div>
+    <p class="desc">The fastest way to fail is a generic answer that fits any employer. <b>Point to something specific — the work, the brand, the market position, the way the company operates — and connect it to what you want.</b> Show you chose <i>them.</i></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> If your answer would fit a rival firm word-for-word, it isn't good enough.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Strong answers reference our furniture, a showroom, a project or our place in the market — not "a growing company."</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c19">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flame"/></svg></span><span class="ctag">Question 19</span><span class="ckicker">Career goals</span></div>
+    <h3>What motivates you?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Will this specific job actually keep you engaged?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Pick motivators the job genuinely offers — and be honest.</div></div>
+    </div>
+    <p class="desc">They want to know whether what drives you matches what the role provides. <b>Choose motivators the job can actually deliver — problem-solving, clients, craft, growth — and keep "money" off the headline.</b> Name a motivator the role doesn't offer and you've flagged a future flight risk.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Match your motivation to what the job really offers.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Someone motivated only by solo work will wear down in a client-facing showroom — better to learn that now.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c20">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-scale"/></svg></span><span class="ctag">Question 20</span><span class="ckicker">Career goals</span></div>
+    <h3>Would you stay with your current employer if they made a counter-offer?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Do you actually want this job, or are you using us as leverage?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Make clear your reasons for moving are about the role, not just money.</div></div>
+    </div>
+    <p class="desc">Hiring managers hate investing in a candidate who takes the offer back to their boss for a raise. <b>Frame your move around what this role offers that your current one can't</b> — so a counter-offer wouldn't change the fundamentals.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Signal that your reasons for moving can't be fixed by a pay bump.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> We'd rather learn early if someone is only shopping for leverage — it saves everyone a wasted offer.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c21">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-route"/></svg></span><span class="ctag">Question 21</span><span class="ckicker">Career goals</span></div>
+    <h3>Would you be OK with the commute to this job?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Will the practical realities make you quit in three months?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Be honest about the logistics and show you've thought them through.</div></div>
+    </div>
+    <p class="desc">A practical screen, not a trick. If the commute, hours or location are a real issue, pretending otherwise just delays the problem. <b>Show you've considered it and have a workable plan</b> — that reassures more than a breezy "no problem."</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Don't wave away logistics you haven't actually solved.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Showroom hours and factory visits are real — better to surface travel concerns in the interview than after week two.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c22">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-flag"/></svg></span><span class="ctag">Question 22</span><span class="ckicker">Career goals</span></div>
+    <h3>How does this job fit in with your long-term plans?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">How much do you really want to solve <i>our</i> problem, versus your own agenda?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Show the role is a genuine step in your plan, not a holding pattern.</div></div>
+    </div>
+    <p class="desc">They want ambition that runs <i>through</i> the job, not past it. <b>Connect the role to where you're heading so it looks like a real step — but keep the focus on contributing here, not on using the job as a quick stepping stone.</b></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Make the role a real chapter in your plan, not a pause.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> We back people who grow with us — show how this role builds toward something, ideally here.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c23">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-star"/></svg></span><span class="ctag">Question 23</span><span class="ckicker">Career goals</span></div>
+    <h3>Give me the names of three companies you'd like to work for</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Do you understand our market — and will you love it here, or just anywhere?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Use your research to show you know the landscape; keep us at the centre.</div></div>
+    </div>
+    <p class="desc">It tests market awareness and commitment at once. <b>Name companies that make sense in the industry — a strong rival, an interesting newcomer — but make clear the one you actually want is this one.</b> Never say all firms look the same; employers want to feel distinct.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Show you know the field, but leave no doubt which one you want.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> Knowing our competitors and what makes us different is exactly the awareness we want in someone who'll represent us.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c24">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-users"/></svg></span><span class="ctag">Question 24</span><span class="ckicker">Career goals</span></div>
+    <h3>Where else have you applied? Who else are you interviewing with?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Is a competitor about to snap you up?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Sound in demand without bragging — and keep us as your first choice.</div></div>
+    </div>
+    <p class="desc">A form of social proof: knowing others want you raises your value. <b>Mention a couple of credible, related applications to show you're serious and sought-after, then make clear this is the role you'd choose.</b> Don't overshare or exaggerate.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Hint that you have options — but that this one is the one you want.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> It's fine for a strong candidate to be interviewing elsewhere — we just want to know we're their first choice.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c25">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-filter"/></svg></span><span class="ctag">Question 25</span><span class="ckicker">Career goals</span></div>
+    <h3>Why have you changed jobs so frequently?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Will you leave us a few months after we hire you?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Explain each move in terms an employer can sympathise with.</div></div>
+    </div>
+    <p class="desc">Frequent moves make interviewers nervous about wasted hiring costs. <b>Give each change a reason employers understand — relocation, a short-term contract, real career growth, a change of company type, restructuring beyond your control — then reassure them why this role is one you'll stay in.</b></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Give every move a sensible reason, then explain why this one sticks.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> A clear, honest story behind each move matters more than the number of jobs — we listen for stability going forward.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c26">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-heart"/></svg></span><span class="ctag">Question 26</span><span class="ckicker">Career goals</span></div>
+    <h3>What is your dream job?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Can we help you on your way — or is this the wrong job for you?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Play the dream down and play up what this role already gives you.</div></div>
+    </div>
+    <p class="desc">Say your dream is to be an astronaut and you're in trouble; say it's exactly this job and they won't believe you. <b>Treat it lightly, with good humour, then steer back to the real things this role offers that genuinely appeal to you.</b> Don't take it too seriously.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Keep it light, then land on what this job actually gives you.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> We don't need your life's fantasy — we want to know the work here genuinely fits what you enjoy.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c27">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-book"/></svg></span><span class="ctag">Question 27</span><span class="ckicker">Career goals</span></div>
+    <h3>What's your ideal work environment?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Are your preferences compatible with how we actually work?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Describe an environment close to the one you're interviewing for.</div></div>
+    </div>
+    <p class="desc">An honest mismatch helps no one, but an answer wildly different from the real workplace raises doubts. <b>Describe what helps you do good work in terms that fit the role — collaborative, client-facing, hands-on — without pretending to be someone you're not.</b></p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Be honest, but frame it in terms the actual job can meet.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> A showroom and factory are busy, people-facing places — someone who needs total quiet should know that going in.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c28">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-zap"/></svg></span><span class="ctag">Question 28</span><span class="ckicker">Career goals</span></div>
+    <h3>Why do you want to leave your current job?</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Are you running toward us, or away from them?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Talk about what you're moving toward; never badmouth your current employer.</div></div>
+    </div>
+    <p class="desc">Negativity about a current job is a red flag — it suggests you'll talk about them the same way one day. <b>Frame the move as moving toward something: growth, a better fit, this specific role.</b> Keep it gracious, even if the real reason is frustration.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Run toward the new role, not away from the old one.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> How someone talks about their last employer is how they'll talk about us — we listen for grace, not grievances.</div></div>
+    </div>
+  </article>
+
+  <article class="card-c reveal anchor" id="c29">
+    <div class="card-top"><span class="cicon"><svg viewBox="0 0 24 24"><use href="#ic-trophy"/></svg></span><span class="ctag">Question 29</span><span class="ckicker">Career goals</span></div>
+    <h3>Talk me through the gaps in your CV</h3>
+    <div class="qside">
+      <div class="b real"><div class="k">The real question</div><div class="v">Did you waste the gap, or do something with it?</div></div>
+      <div class="b"><div class="k">Top-line tactic</div><div class="v">Give an honest reason and show what you did with the time.</div></div>
+    </div>
+    <p class="desc">Gaps aren't disqualifying — unexplained ones are. <b>Give the real reason (study, caring, travel, redundancy, a tough market) briefly and without apology, then show what you kept doing or learned.</b> In a hard economy, you're far from alone.</p>
+    <div class="callouts">
+      <div class="takeaway"><b>Takeaway:</b> Explain the gap plainly, then show the time wasn't wasted.</div>
+      <div class="mozaik"><span class="pin">★</span><div><b>At Mozaik:</b> An honest, matter-of-fact account of a gap builds more trust than a vague skip over the dates.</div></div>
+    </div>
+  </article>
+</section>
+
+</div>
+
+<!-- ================= CLOSING ================= -->
+<section class="cta">
+  <div class="inner">
+    <div class="reveal">
+      <span class="micro" style="color:rgba(255,255,255,0.7)">The one thing to remember</span>
+      <h2 style="margin-top:14px;">Every question is really the same question: why you?</h2>
+      <p>Behind all twenty-nine sits one question — why should we pick you for this job? Answer each with a short, specific, honest example tied to the role, and you've answered the only question that matters. The same lens helps us on the other side of the table: hire for evidence, not adjectives.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="p"><div class="n">01 — Who you are</div><div class="t">Know yourself in relation to the job; evidence over adjectives.</div></div>
+      <div class="p"><div class="n">02 — How you work</div><div class="t">Low-maintenance, realistic, with a plan and a track record.</div></div>
+      <div class="p"><div class="n">03 — Under pressure</div><div class="t">Calm, specific and honest about teams, failure, money and thinking live.</div></div>
+      <div class="p"><div class="n">04 — Career goals</div><div class="t">A coherent story: why this role, why this company, why now, why you'll stay.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="complete" id="completeBox"></div>
+
+<footer class="foot">
+  <div class="inner">
+    <a class="brand" href="../index.html">
+      <div class="chip">M</div>
+      <div class="wm">Mozaik <span>Academy</span></div>
+    </a>
+    <div class="src">Questions and the "real question / top-line tactic" framing are drawn from <b>James Reed, "Why You? 101 Interview Questions You'll Never Fear Again" (Portfolio Penguin).</b> All rights to the book belong to the author and publisher; this page is an original summary written for internal Mozaik training only. Examples are our own. Styled in the Kraken Design System.</div>
+  </div>
+</footer>
+
+<script src="../shared/course.js" defer></script>
+</body>
+</html>
